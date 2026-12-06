@@ -52,8 +52,6 @@ required for Pages.
   (projects, skills, timeline, socials)
 - `app/components/layout/site-navbar.tsx` — sticky nav with scroll-spy
 - `public/images/` — portrait + project screenshots
-- `public/resume/gabriel-resume.pdf` — downloadable resume
-  (regenerate: `python tools/make_resume.py`, needs `pip install reportlab`)
 
 ## Admin (owner only)
 
