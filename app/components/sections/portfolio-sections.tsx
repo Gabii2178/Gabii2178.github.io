@@ -5,6 +5,7 @@ import {
     ArrowRight,
     BrainCircuit,
     BriefcaseBusiness,
+    Camera,
     CheckCircle2,
     Code2,
     Cpu,
@@ -12,42 +13,30 @@ import {
     Globe,
     Mail,
     MapPin,
+    Phone,
+    Play,
     Rocket,
     Send,
     Sparkles,
     TrendingUp,
+    Users,
+    X,
 } from "lucide-react";
 import Image from "next/image";
-import { useEffect, useState, type FormEvent } from "react";
+import { useEffect, useMemo, useState, type FormEvent } from "react";
 
 import { SectionShell } from "@/app/components/shared/section-shell";
-
-const skillGroups = [
-    {
-        title: "Programming Languages",
-        items: ["PHP", "JavaScript", "TypeScript", "Python", "SQL"],
-    },
-    {
-        title: "Frontend",
-        items: ["React", "Next.js", "HTML", "CSS", "Tailwind CSS"],
-    },
-    {
-        title: "Backend & Data",
-        items: ["PHP", "Node.js", "Express", "Flask", "REST APIs", "Authentication", "Database Design"],
-    },
-    {
-        title: "Automation",
-        items: ["n8n", "AI Agents", "API Integration", "Webhooks", "CRM Automation", "Workflow Automation"],
-    },
-    {
-        title: "Business",
-        items: ["Business Plans", "Pitch Decks", "Startup Consulting", "Business Models", "Market Research", "Product Validation", "MVP Planning"],
-    },
-    {
-        title: "Blockchain (Currently Learning)",
-        items: ["Solana", "Rust", "Anchor", "SPL Tokens", "Wallet Integration", "Smart Contracts"],
-    },
-];
+import {
+    CATEGORIES,
+    DEFAULT_PROJECTS,
+    DEFAULT_SETTINGS,
+    DEFAULT_SKILLS,
+    FULL_NAME,
+    fetchPortfolioData,
+    type Project,
+    type SiteSettings,
+    type SkillGroup,
+} from "@/lib/portfolio-data";
 
 const services = [
     { title: "Full Stack Development", description: "Premium web products built from idea to launch with maintainable architecture and elegant UX.", icon: Code2 },
@@ -57,51 +46,6 @@ const services = [
     { title: "Automation Engineering", description: "Complex workflows, CRM flows, and AI-enabled automations that remove friction from day-to-day execution.", icon: BrainCircuit },
     { title: "Business Strategy", description: "Product positioning, business planning, and startup consulting rooted in clarity and execution.", icon: TrendingUp },
 ];
-
-const projects = [
-    {
-        category: "SaaS Product",
-        title: "SignedChange",
-        description: "Turns verbal deal changes — extra work, new hours, a new price — into signed PDF agreements on the spot, for employees, contractors, freelancers, and service businesses.",
-        stack: ["Web App", "E-signatures", "PDF Generation"],
-        github: "https://github.com/Gabii2178/SignedChange",
-        demo: "https://signedchange.com/",
-        demoLabel: "Visit live site",
-        image: "/images/projects/signedchange.jpg",
-    },
-    {
-        category: "Web Applications",
-        title: "North Loop Coffee — Ordering System",
-        description: "A complete coffee-shop system: animated storefront, menu with filters and search, cart, pickup checkout with tax totals, order tracking, and a hidden admin dashboard — powered by Next.js, Supabase, and Stripe-ready payments.",
-        stack: ["Next.js", "TypeScript", "Supabase", "Stripe", "Vercel"],
-        github: "https://github.com/Gabii2178/north-loop-coffee",
-        demo: "https://north-loop-coffee.vercel.app/",
-        demoLabel: "Visit live site",
-        image: "/images/projects/north-loop-coffee.jpg",
-    },
-    {
-        category: "AI / Automation",
-        title: "Qwen Studio — Private AI Chat Dashboard",
-        description: "A ChatGPT-style dashboard built in a Kaggle notebook, running Qwen3.8 27B locally on 2× T4 GPUs via Ollama — with conversation memory, thinking mode, photo uploads, and a self-test that verifies the whole system.",
-        stack: ["Python", "Ollama", "Qwen3.8 27B", "Kaggle GPUs"],
-        github: "https://www.kaggle.com/code/nchunggabriel/qwen-studio-2xt4-v5",
-        demo: "https://www.kaggle.com/code/nchunggabriel/qwen-studio-2xt4-v5",
-        demoLabel: "Notebook on Kaggle",
-        image: "/images/projects/qwen-studio.jpg",
-    },
-    {
-        category: "Dashboards",
-        title: "WatchDog Dashboard",
-        description: "A monitoring dashboard frontend for tracking system health and events — part of the WatchDog project pair (backend + dashboard).",
-        stack: ["TypeScript", "Dashboard UI"],
-        github: "https://github.com/Gabii2178/watchdog-dashboard",
-        demo: "https://github.com/Gabii2178/watchdog-dashboard",
-        demoLabel: "View repository",
-        image: "/images/projects/watchdog-dashboard.jpg",
-    },
-];
-
-const technologies = ["PHP", "Node.js", "Python", "Flask", "Next.js", "React", "TypeScript", "Tailwind CSS", "MySQL", "PostgreSQL", "SQLite", "n8n", "Git", "GitHub", "Docker", "Linux", "Solana", "Rust"];
 
 const timeline = [
     { title: "Started Programming", period: "2018", description: "Built early web products and experimented with systems thinking and product design." },
@@ -146,12 +90,6 @@ const articles = [
     { title: "Designing AI-powered workflows that actually scale", category: "Automation", summary: "How I combine n8n, webhooks, and AI agents into workflows teams can trust in production — not just demos." },
     { title: "From idea to MVP: how product strategy shapes engineering", category: "Business", summary: "Validation, positioning, and scope decisions that decide whether an MVP becomes a product or a side project." },
     { title: "Why Solana matters for the next generation of products", category: "Solana", summary: "Notes from my Rust/Anchor learning journey: wallets, SPL tokens, and what Web3 onboarding still needs to fix." },
-];
-
-const socialLinks = [
-    { label: "GitHub", href: "https://github.com/Gabii2178", icon: Globe },
-    { label: "X", href: "https://x.com/gabii2178", icon: Send },
-    { label: "Email", href: "mailto:hello@nchunggabriel.com", icon: Mail },
 ];
 
 function TypingHeadline() {
@@ -249,6 +187,59 @@ function CursorGlow() {
 export function PortfolioSections() {
     const [formData, setFormData] = useState({ name: "", email: "", message: "" });
     const [activeTestimonial, setActiveTestimonial] = useState(0);
+    const [projects, setProjects] = useState<Project[]>(DEFAULT_PROJECTS);
+    const [skillGroups, setSkillGroups] = useState<SkillGroup[]>(DEFAULT_SKILLS);
+    const [settings, setSettings] = useState<SiteSettings>(DEFAULT_SETTINGS);
+    const [activeCategory, setActiveCategory] = useState<string>("All");
+    const [selectedProject, setSelectedProject] = useState<Project | null>(null);
+
+    useEffect(() => {
+        let live = true;
+        fetchPortfolioData().then((d) => {
+            if (!live) return;
+            setProjects(d.projects);
+            setSkillGroups(d.skills);
+            setSettings(d.settings);
+        });
+        return () => {
+            live = false;
+        };
+    }, []);
+
+    useEffect(() => {
+        if (!selectedProject) return;
+        const onKey = (e: KeyboardEvent) => {
+            if (e.key === "Escape") setSelectedProject(null);
+        };
+        window.addEventListener("keydown", onKey);
+        return () => window.removeEventListener("keydown", onKey);
+    }, [selectedProject]);
+
+    const socialLinks = useMemo(() => {
+        const s = settings.socials;
+        const list: { label: string; href: string; icon: typeof Globe }[] = [];
+        if (s.github) list.push({ label: "GitHub", href: s.github, icon: Globe });
+        if (s.x) list.push({ label: "X", href: s.x, icon: Send });
+        if (s.linkedin) list.push({ label: "LinkedIn", href: s.linkedin, icon: BriefcaseBusiness });
+        if (s.facebook) list.push({ label: "Facebook", href: s.facebook, icon: Users });
+        if (s.instagram) list.push({ label: "Instagram", href: s.instagram, icon: Camera });
+        if (s.tiktok) list.push({ label: "TikTok", href: s.tiktok, icon: Play });
+        if (s.youtube) list.push({ label: "YouTube", href: s.youtube, icon: Play });
+        list.push({ label: "Email", href: `mailto:${settings.email}`, icon: Mail });
+        return list;
+    }, [settings]);
+
+    const allTechs = useMemo(() => skillGroups.flatMap((g) => g.items), [skillGroups]);
+    const featuredProject = projects.find((p) => p.featured) ?? projects[0];
+    const visibleProjects = useMemo(
+        () =>
+            projects.filter(
+                (p) =>
+                    p.id !== featuredProject?.id &&
+                    (activeCategory === "All" || p.category === activeCategory),
+            ),
+        [projects, activeCategory, featuredProject],
+    );
 
     useEffect(() => {
         const interval = window.setInterval(() => {
@@ -262,7 +253,7 @@ export function PortfolioSections() {
         event.preventDefault();
         const subject = encodeURIComponent(`Portfolio inquiry from ${formData.name || "a new contact"}`);
         const body = encodeURIComponent(`Hi Gabriel,\n\n${formData.message}\n\nReply to: ${formData.email}`);
-        window.location.href = `mailto:hello@nchunggabriel.com?subject=${subject}&body=${body}`;
+        window.location.href = `mailto:${settings.email}?subject=${subject}&body=${body}`;
     };
 
     return (
@@ -322,6 +313,12 @@ export function PortfolioSections() {
                         <div className="absolute inset-0 rounded-[2rem] bg-gradient-to-br from-primary/15 via-accent/10 to-secondary/15 blur-3xl" />
                         <div className="relative overflow-hidden rounded-[2rem] border border-border/70 bg-card/80 p-3 shadow-[0_40px_120px_rgba(15,23,42,0.18)]">
                             <Image src="/images/gabi1.png" alt="Portrait of Gabriel Nchung" width={900} height={1100} priority className="h-[560px] w-full rounded-[1.4rem] object-cover object-center" />
+                            <div className="pointer-events-none absolute inset-x-3 bottom-3 h-52 rounded-b-[1.4rem] bg-gradient-to-t from-black/40 via-black/10 to-transparent" />
+                            <div className="pointer-events-none absolute inset-3 rounded-[1.4rem] ring-1 ring-white/10" />
+                            <div className="pointer-events-none absolute bottom-7 left-7 text-white">
+                                <div className="text-sm font-semibold tracking-wide">{FULL_NAME}</div>
+                                <div className="text-xs uppercase tracking-[0.24em] text-white/80">Nchung Gabriel · Building globally</div>
+                            </div>
                         </div>
                         <motion.div animate={{ y: [0, -8, 0], rotate: [0, -2, 0] }} transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }} className="absolute -left-4 top-8 rounded-2xl border border-border/70 bg-background/90 p-4 shadow-xl backdrop-blur">
                             <div className="text-xs uppercase tracking-[0.3em] text-muted-foreground">Focus</div>
@@ -343,6 +340,9 @@ export function PortfolioSections() {
                         </p>
                         <p className="mt-4 text-lg leading-8 text-muted-foreground">
                             My work spans full stack development, backend engineering, frontend design, workflow automation using n8n, startup consulting, and future-focused Web3 development.
+                        </p>
+                        <p className="mt-4 text-sm text-muted-foreground">
+                            Full name: <span className="font-medium text-foreground">{FULL_NAME}</span> — public brand: Nchung Gabriel.
                         </p>
                     </motion.div>
                     <motion.div initial={{ opacity: 0, y: 18 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.2 }} transition={{ duration: 0.45, delay: 0.08 }} className="grid gap-4 sm:grid-cols-2">
@@ -398,34 +398,126 @@ export function PortfolioSections() {
                 </div>
             </SectionShell>
 
-            <SectionShell id="projects" eyebrow="Featured Projects" title="A portfolio shaped by product thinking, craftsmanship, and modern execution." description="The work below spans web products, automation systems, and future-facing product experiences.">
-                <div className="grid gap-6 lg:grid-cols-2">
-                    {projects.map((project, index) => (
-                        <motion.article key={project.title} initial={{ opacity: 0, y: 18 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.2 }} transition={{ duration: 0.4, delay: index * 0.05 }} className="group overflow-hidden rounded-[1.8rem] border border-border/70 bg-card/70 shadow-[0_20px_60px_rgba(15,23,42,0.06)]">
-                            <Image src={project.image} alt={project.title} width={900} height={600} loading="lazy" className="h-56 w-full object-cover transition duration-500 group-hover:scale-[1.02]" />
-                            <div className="p-7">
-                                <div className="text-sm font-semibold uppercase tracking-[0.24em] text-primary">{project.category}</div>
-                                <h3 className="mt-3 text-2xl font-semibold text-foreground">{project.title}</h3>
-                                <p className="mt-3 text-sm leading-7 text-muted-foreground">{project.description}</p>
+            <SectionShell id="projects" eyebrow="Featured Projects" title="A portfolio shaped by product thinking, craftsmanship, and modern execution." description="Work organized by what it is: web development, automation, business strategy, and blockchain. Click any project to read more.">
+                {featuredProject && (
+                    <motion.article initial={{ opacity: 0, y: 18 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.2 }} transition={{ duration: 0.45 }} className="group mb-10 overflow-hidden rounded-[2rem] border border-primary/25 bg-gradient-to-br from-primary/10 via-card/80 to-accent/10 shadow-[0_24px_80px_rgba(37,99,235,0.12)]">
+                        <div className="grid md:grid-cols-2">
+                            <button type="button" onClick={() => setSelectedProject(featuredProject)} className="relative block text-left" aria-label={`Read about ${featuredProject.title}`}>
+                                {featuredProject.image ? (
+                                    <Image src={featuredProject.image} alt={featuredProject.title} width={1000} height={760} priority className="h-64 w-full object-cover object-top transition duration-500 group-hover:scale-[1.02] md:h-full" />
+                                ) : (
+                                    <div className="flex h-64 w-full items-center justify-center bg-gradient-to-br from-primary via-secondary to-accent px-6 text-center md:h-full">
+                                        <span className="text-3xl font-bold text-white">{featuredProject.title}</span>
+                                    </div>
+                                )}
+                                <span className="absolute left-4 top-4 inline-flex items-center gap-2 rounded-full bg-black/60 px-3 py-1.5 text-xs font-semibold text-white backdrop-blur">
+                                    <span className="relative flex h-2 w-2">
+                                        <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
+                                        <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-400" />
+                                    </span>
+                                    Currently working on
+                                </span>
+                            </button>
+                            <div className="flex flex-col p-7 md:p-9">
+                                <div className="text-sm font-semibold uppercase tracking-[0.24em] text-primary">{featuredProject.category}</div>
+                                <button type="button" onClick={() => setSelectedProject(featuredProject)} className="mt-3 text-left text-3xl font-semibold text-foreground transition hover:text-primary">
+                                    {featuredProject.title}
+                                </button>
+                                <p className="mt-3 flex-1 text-sm leading-7 text-muted-foreground">{featuredProject.description}</p>
                                 <div className="mt-5 flex flex-wrap gap-2">
-                                    {project.stack.map((item) => (
+                                    {featuredProject.stack.map((item) => (
                                         <span key={item} className="rounded-full border border-border/70 bg-background/70 px-2.5 py-1 text-xs font-medium text-muted-foreground">{item}</span>
                                     ))}
                                 </div>
                                 <div className="mt-6 flex flex-wrap gap-3">
-                                    <a href={project.github} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-full border border-border/70 px-4 py-2 text-sm font-medium text-foreground transition hover:border-primary/40 hover:text-primary">GitHub</a>
-                                    <a href={project.demo} {...(project.demo.startsWith("http") ? { target: "_blank", rel: "noreferrer" } : {})} className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-primary to-accent px-4 py-2 text-sm font-medium text-white transition hover:opacity-90">{project.demoLabel}</a>
+                                    {featuredProject.demo && (
+                                        <a href={featuredProject.demo} {...(featuredProject.demo.startsWith("http") ? { target: "_blank", rel: "noreferrer" } : {})} className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-primary to-accent px-4 py-2 text-sm font-medium text-white transition hover:opacity-90">
+                                            {featuredProject.demoLabel || "Live Demo"}
+                                        </a>
+                                    )}
+                                    {featuredProject.id === "signedchange-v2" && (
+                                        <a href="/projects/signedchange-v2" className="inline-flex items-center gap-2 rounded-full border border-primary/40 bg-primary/10 px-4 py-2 text-sm font-medium text-primary transition hover:bg-primary/20">
+                                            Read about the project
+                                        </a>
+                                    )}
+                                    {featuredProject.github && (
+                                        <a href={featuredProject.github} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-full border border-border/70 px-4 py-2 text-sm font-medium text-foreground transition hover:border-primary/40 hover:text-primary">
+                                            GitHub
+                                        </a>
+                                    )}
                                 </div>
                             </div>
-                        </motion.article>
-                    ))}
+                        </div>
+                    </motion.article>
+                )}
+
+                <div className="mb-8 flex flex-wrap gap-2">
+                    {["All", ...CATEGORIES].map((cat) => {
+                        const count = cat === "All" ? projects.length : projects.filter((p) => p.category === cat).length;
+                        const isActive = activeCategory === cat;
+                        return (
+                            <button
+                                key={cat}
+                                type="button"
+                                onClick={() => setActiveCategory(cat)}
+                                className={`rounded-full px-4 py-2 text-sm font-medium transition ${isActive ? "bg-gradient-to-r from-primary to-accent text-white shadow-[0_8px_24px_rgba(37,99,235,0.25)]" : "border border-border/70 bg-background/70 text-muted-foreground hover:border-primary/40 hover:text-foreground"}`}
+                            >
+                                {cat} <span className="opacity-70">({count})</span>
+                            </button>
+                        );
+                    })}
                 </div>
+
+                {visibleProjects.length === 0 ? (
+                    <p className="rounded-[1.6rem] border border-border/70 bg-card/70 p-8 text-center text-muted-foreground">
+                        No projects in this category yet — new work is on the way. <a href="#contact" className="font-medium text-primary hover:underline">Start a conversation</a>
+                    </p>
+                ) : (
+                    <div className="grid gap-6 lg:grid-cols-2">
+                        {visibleProjects.map((project, index) => (
+                            <motion.article key={project.id} initial={{ opacity: 0, y: 18 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.2 }} transition={{ duration: 0.4, delay: index * 0.05 }} className="group overflow-hidden rounded-[1.8rem] border border-border/70 bg-card/70 shadow-[0_20px_60px_rgba(15,23,42,0.06)]">
+                                <button type="button" onClick={() => setSelectedProject(project)} className="block w-full text-left" aria-label={`Read about ${project.title}`}>
+                                    {project.image ? (
+                                        <Image src={project.image} alt={project.title} width={900} height={600} loading="lazy" className="h-56 w-full object-cover object-top transition duration-500 group-hover:scale-[1.02]" />
+                                    ) : (
+                                        <div className="flex h-56 w-full items-center justify-center bg-gradient-to-br from-primary via-secondary to-accent px-6 text-center">
+                                            <span className="text-2xl font-bold text-white">{project.title}</span>
+                                        </div>
+                                    )}
+                                </button>
+                                <div className="p-7">
+                                    <div className="text-sm font-semibold uppercase tracking-[0.24em] text-primary">{project.category}</div>
+                                    <button type="button" onClick={() => setSelectedProject(project)} className="mt-3 text-left text-2xl font-semibold text-foreground transition hover:text-primary">
+                                        {project.title}
+                                    </button>
+                                    <p className="mt-3 text-sm leading-7 text-muted-foreground">{project.description}</p>
+                                    <div className="mt-5 flex flex-wrap gap-2">
+                                        {project.stack.map((item) => (
+                                            <span key={item} className="rounded-full border border-border/70 bg-background/70 px-2.5 py-1 text-xs font-medium text-muted-foreground">{item}</span>
+                                        ))}
+                                    </div>
+                                    <div className="mt-6 flex flex-wrap gap-3">
+                                        {project.github && (
+                                            <a href={project.github} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-full border border-border/70 px-4 py-2 text-sm font-medium text-foreground transition hover:border-primary/40 hover:text-primary">GitHub</a>
+                                        )}
+                                        {project.demo && (
+                                            <a href={project.demo} {...(project.demo.startsWith("http") ? { target: "_blank", rel: "noreferrer" } : {})} className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-primary to-accent px-4 py-2 text-sm font-medium text-white transition hover:opacity-90">{project.demoLabel}</a>
+                                        )}
+                                        <button type="button" onClick={() => setSelectedProject(project)} className="inline-flex items-center gap-2 rounded-full border border-border/70 px-4 py-2 text-sm font-medium text-muted-foreground transition hover:border-primary/40 hover:text-primary">
+                                            Read more
+                                        </button>
+                                    </div>
+                                </div>
+                            </motion.article>
+                        ))}
+                    </div>
+                )}
             </SectionShell>
 
             <SectionShell id="technologies" eyebrow="Technologies" title="A stack that supports fast iteration and long-term growth." description="I work across modern product infrastructure, from frontend systems to automation layers and emerging blockchain tooling.">
                 <div className="overflow-hidden rounded-[2rem] border border-border/70 bg-card/70 py-5 shadow-[0_20px_60px_rgba(15,23,42,0.06)]">
                     <div className="marquee flex w-max gap-3 whitespace-nowrap">
-                        {[...technologies, ...technologies].map((item, index) => (
+                        {[...allTechs, ...allTechs].map((item, index) => (
                             <span key={`${item}-${index}`} className="rounded-full border border-border/70 bg-background/80 px-4 py-2 text-sm font-medium text-foreground">
                                 {item}
                             </span>
@@ -515,9 +607,14 @@ export function PortfolioSections() {
                     <motion.div initial={{ opacity: 0, y: 18 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.2 }} transition={{ duration: 0.35 }} className="rounded-[2rem] border border-border/70 bg-gradient-to-br from-background/90 to-primary/5 p-8 shadow-[0_20px_60px_rgba(15,23,42,0.06)]">
                         <h3 className="text-2xl font-semibold text-foreground">Reach out</h3>
                         <div className="mt-6 space-y-4 text-sm text-muted-foreground">
-                            <a href="mailto:hello@nchunggabriel.com" className="flex items-center gap-3 rounded-2xl border border-border/70 bg-background/80 px-4 py-3 transition hover:border-primary/40 hover:text-primary">
-                                <Mail className="h-4 w-4" /> hello@nchunggabriel.com
+                            <a href={`mailto:${settings.email}`} className="flex items-center gap-3 rounded-2xl border border-border/70 bg-background/80 px-4 py-3 transition hover:border-primary/40 hover:text-primary">
+                                <Mail className="h-4 w-4" /> {settings.email}
                             </a>
+                            {settings.phoneDisplay && (
+                                <a href={`tel:${settings.phoneTel}`} className="flex items-center gap-3 rounded-2xl border border-border/70 bg-background/80 px-4 py-3 transition hover:border-primary/40 hover:text-primary">
+                                    <Phone className="h-4 w-4" /> {settings.phoneDisplay}
+                                </a>
+                            )}
                             <div className="flex items-center gap-3 rounded-2xl border border-border/70 bg-background/80 px-4 py-3">
                                 <MapPin className="h-4 w-4" /> Based in Africa, building globally — remote-first
                             </div>
@@ -557,11 +654,76 @@ export function PortfolioSections() {
                 </div>
             </SectionShell>
 
+            <AnimatePresence>
+                {selectedProject && (
+                    <motion.div
+                        initial={{ opacity: 0 }}
+                        animate={{ opacity: 1 }}
+                        exit={{ opacity: 0 }}
+                        className="fixed inset-0 z-[80] flex items-center justify-center bg-black/60 p-4 backdrop-blur-sm"
+                        onClick={() => setSelectedProject(null)}
+                    >
+                        <motion.div
+                            initial={{ opacity: 0, y: 24, scale: 0.98 }}
+                            animate={{ opacity: 1, y: 0, scale: 1 }}
+                            exit={{ opacity: 0, y: 16, scale: 0.98 }}
+                            transition={{ duration: 0.3 }}
+                            className="relative max-h-[90vh] w-full max-w-3xl overflow-y-auto rounded-[1.8rem] border border-border/70 bg-card shadow-2xl"
+                            onClick={(e) => e.stopPropagation()}
+                        >
+                            <button type="button" onClick={() => setSelectedProject(null)} aria-label="Close" className="absolute right-4 top-4 z-10 flex h-10 w-10 items-center justify-center rounded-full border border-border/70 bg-background/90 text-foreground shadow">
+                                <X className="h-5 w-5" />
+                            </button>
+                            {selectedProject.image ? (
+                                <Image src={selectedProject.image} alt={selectedProject.title} width={1100} height={700} className="h-72 w-full object-cover object-top" />
+                            ) : (
+                                <div className="flex h-56 w-full items-center justify-center bg-gradient-to-br from-primary via-secondary to-accent px-6 text-center">
+                                    <span className="text-3xl font-bold text-white">{selectedProject.title}</span>
+                                </div>
+                            )}
+                            <div className="p-7 md:p-9">
+                                <div className="text-sm font-semibold uppercase tracking-[0.24em] text-primary">{selectedProject.category}</div>
+                                <h3 className="mt-3 text-3xl font-semibold text-foreground">{selectedProject.title}</h3>
+                                <p className="mt-4 text-base leading-8 text-muted-foreground">{selectedProject.description}</p>
+                                <div className="mt-6 flex flex-wrap gap-2">
+                                    {selectedProject.stack.map((item) => (
+                                        <span key={item} className="rounded-full border border-border/70 bg-background/70 px-3 py-1.5 text-xs font-medium text-muted-foreground">{item}</span>
+                                    ))}
+                                </div>
+                                <div className="mt-8 flex flex-wrap gap-3">
+                                    {selectedProject.demo && (
+                                        <a href={selectedProject.demo} {...(selectedProject.demo.startsWith("http") ? { target: "_blank", rel: "noreferrer" } : {})} className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-primary to-accent px-5 py-2.5 text-sm font-medium text-white transition hover:opacity-90">
+                                            {selectedProject.demoLabel || "Live Demo"}
+                                        </a>
+                                    )}
+                                    {selectedProject.id === "signedchange-v2" && (
+                                        <a href="/projects/signedchange-v2" className="inline-flex items-center gap-2 rounded-full border border-primary/40 bg-primary/10 px-5 py-2.5 text-sm font-medium text-primary transition hover:bg-primary/20">
+                                            Read full documentation
+                                        </a>
+                                    )}
+                                    {selectedProject.github && (
+                                        <a href={selectedProject.github} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-full border border-border/70 px-5 py-2.5 text-sm font-medium text-foreground transition hover:border-primary/40 hover:text-primary">
+                                            GitHub
+                                        </a>
+                                    )}
+                                </div>
+                                {selectedProject.id === "signedchange-v2" && (
+                                    <p className="mt-6 text-sm leading-7 text-muted-foreground">
+                                        Includes screenshots, the five-step flow, pricing, trust model, and links to the live preview, production site, sample PDF, privacy and terms.
+                                    </p>
+                                )}
+                            </div>
+                        </motion.div>
+                    </motion.div>
+                )}
+            </AnimatePresence>
+
             <footer className="border-t border-border/60 px-4 py-10 sm:px-6 lg:px-8">
                 <div className="mx-auto flex max-w-7xl flex-col gap-6 md:flex-row md:items-center md:justify-between">
                     <div>
                         <div className="text-lg font-semibold text-foreground">Nchung Gabriel</div>
                         <p className="mt-2 text-sm text-muted-foreground">Full Stack Software Engineer • Automation Engineer • Business Strategist • Future Solana Developer</p>
+                        <p className="mt-1 text-xs text-muted-foreground/80">{FULL_NAME}</p>
                     </div>
                     <div className="flex flex-wrap items-center gap-4 text-sm text-muted-foreground">
                         <a href="#home" className="transition hover:text-foreground">Home</a>

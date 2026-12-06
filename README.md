@@ -55,6 +55,24 @@ required for Pages.
 - `public/resume/gabriel-resume.pdf` — downloadable resume
   (regenerate: `python tools/make_resume.py`, needs `pip install reportlab`)
 
+## Admin (owner only)
+
+`https://gabii2178.github.io/admin/` — sign in with your Supabase Auth user to
+manage **projects by category** (Web Development, Automation, Business
+Strategies & Plans, Blockchain & Trading), **skill groups**, and
+**contact/social settings** (email, phone, GitHub/X/LinkedIn/Facebook/
+Instagram/TikTok/YouTube). Changes save to Supabase and appear on the
+homepage immediately (public read; writes require your signed-in account).
+
+Setup once: Supabase dashboard → Authentication → Users → **Add user**
+(email `nchunggabriel@gmail.com` + your password, tick *Auto Confirm User*).
+Data tables: `portfolio_projects`, `portfolio_skills`, `portfolio_settings`
+(RLS: public read, authenticated write). Fallback defaults live in
+`src/lib/portfolio-data.ts` if the database is unreachable.
+
+SignedChange v2 documentation page: `/projects/signedchange-v2/`
+(screenshots, how-it-works, features, pricing, trust, template guides).
+
 ## Contact
 
 hello@nchunggabriel.com · https://github.com/Gabii2178 · https://x.com/gabii2178

@@ -14,6 +14,8 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
+  authors: [{ name: "Enow Obi Nchung Egbe Gabriel (Nchung Gabriel)", url: "https://github.com/Gabii2178" }],
+  creator: "Nchung Gabriel",
   title: "Nchung Gabriel | Backend Engineer, Automation Engineer & Business Strategist",
   description:
     "Premium portfolio for Nchung Gabriel, showcasing backend engineering, automation systems, AI integrations, and strategic business solutions.",
