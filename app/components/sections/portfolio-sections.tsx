@@ -37,6 +37,7 @@ import {
     type SiteSettings,
     type SkillGroup,
 } from "@/lib/portfolio-data";
+import { supabase } from "@/lib/supabase";
 
 const services = [
     { title: "Full Stack Development", description: "Premium web products built from idea to launch with maintainable architecture and elegant UX.", icon: Code2 },
@@ -186,6 +187,8 @@ function CursorGlow() {
 
 export function PortfolioSections() {
     const [formData, setFormData] = useState({ name: "", email: "", message: "" });
+    const [formBusy, setFormBusy] = useState(false);
+    const [formSent, setFormSent] = useState(false);
     const [activeTestimonial, setActiveTestimonial] = useState(0);
     const [projects, setProjects] = useState<Project[]>(DEFAULT_PROJECTS);
     const [skillGroups, setSkillGroups] = useState<SkillGroup[]>(DEFAULT_SKILLS);
@@ -249,8 +252,21 @@ export function PortfolioSections() {
         return () => window.clearInterval(interval);
     }, []);
 
-    const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
+    const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
         event.preventDefault();
+        setFormBusy(true);
+        const { error } = await supabase.from("portfolio_inquiries").insert({
+            name: formData.name.trim(),
+            email: formData.email.trim(),
+            message: formData.message.trim(),
+        });
+        setFormBusy(false);
+        if (!error) {
+            setFormSent(true);
+            setFormData({ name: "", email: "", message: "" });
+            return;
+        }
+        // Fallback: open the visitor's mail app addressed to the owner.
         const subject = encodeURIComponent(`Portfolio inquiry from ${formData.name || "a new contact"}`);
         const body = encodeURIComponent(`Hi Gabriel,\n\n${formData.message}\n\nReply to: ${formData.email}`);
         window.location.href = `mailto:${settings.email}?subject=${subject}&body=${body}`;
@@ -647,9 +663,14 @@ export function PortfolioSections() {
                             <textarea required rows={6} value={formData.message} onChange={(event) => setFormData((prev) => ({ ...prev, message: event.target.value }))} className="w-full rounded-2xl border border-border/70 bg-background px-4 py-3 text-sm outline-none" placeholder="Tell me about your idea, timeline, or challenge." />
                         </label>
                         <div className="mt-6 flex flex-wrap gap-3">
-                            <button type="submit" className="inline-flex items-center justify-center rounded-full bg-gradient-to-r from-primary via-secondary to-accent px-6 py-3 text-sm font-semibold text-white shadow-[0_12px_35px_rgba(37,99,235,0.25)] transition hover:opacity-90">Send Inquiry</button>
+                            <button type="submit" disabled={formBusy} className="inline-flex items-center justify-center rounded-full bg-gradient-to-r from-primary via-secondary to-accent px-6 py-3 text-sm font-semibold text-white shadow-[0_12px_35px_rgba(37,99,235,0.25)] transition hover:opacity-90 disabled:opacity-60">{formBusy ? "Sending…" : "Send Inquiry"}</button>
                             <a href="/resume/gabriel-resume.pdf" download className="inline-flex items-center justify-center rounded-full border border-border/70 bg-background/80 px-6 py-3 text-sm font-semibold text-foreground transition hover:border-primary/40 hover:text-primary">Download Resume</a>
                         </div>
+                        {formSent && (
+                            <p className="mt-4 rounded-xl border border-emerald-500/30 bg-emerald-500/10 px-4 py-3 text-sm text-emerald-600 dark:text-emerald-400">
+                                ✓ Message sent — thank you! I usually reply within 1–2 business days. Prefer email? {settings.email}
+                            </p>
+                        )}
                     </motion.form>
                 </div>
             </SectionShell>

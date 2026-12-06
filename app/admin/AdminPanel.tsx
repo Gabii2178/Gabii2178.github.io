@@ -31,7 +31,8 @@ export default function AdminPanel() {
   const [loginError, setLoginError] = useState("");
   const [busy, setBusy] = useState(false);
   const [msg, setMsg] = useState("");
-  const [tab, setTab] = useState<"projects" | "skills" | "settings">("projects");
+  const [tab, setTab] = useState<"projects" | "skills" | "settings" | "inquiries">("projects");
+  const [inquiries, setInquiries] = useState<{ id: string; name: string; email: string; message: string; created_at: string }[]>([]);
 
   const [projects, setProjects] = useState<Project[]>([]);
   const [skills, setSkills] = useState<SkillGroup[]>([]);
@@ -50,6 +51,8 @@ export default function AdminPanel() {
     setProjects(d.projects);
     setSkills(d.skills);
     setSettings(d.settings);
+    const { data } = await supabase.from("portfolio_inquiries").select("*").order("created_at", { ascending: false });
+    if (data) setInquiries(data);
   }
 
   useEffect(() => {
@@ -211,9 +214,9 @@ export default function AdminPanel() {
           Signed in as <span className="font-semibold text-foreground">{sessionEmail}</span>
         </div>
         <div className="flex gap-2">
-          {(["projects", "skills", "settings"] as const).map((t) => (
+          {(["projects", "skills", "settings", "inquiries"] as const).map((t) => (
             <button key={t} type="button" onClick={() => setTab(t)} className={tab === t ? btnCls : ghostCls}>
-              {t === "projects" ? "Projects" : t === "skills" ? "Skills" : "Settings"}
+              {t === "projects" ? "Projects" : t === "skills" ? "Skills" : t === "settings" ? "Settings" : `Inquiries (${inquiries.length})`}
             </button>
           ))}
           <button type="button" onClick={handleLogout} className={ghostCls}>Sign out</button>
@@ -297,6 +300,42 @@ export default function AdminPanel() {
               </div>
             ))}
           </div>
+        </div>
+      )}
+
+      {tab === "inquiries" && (
+        <div className="space-y-3">
+          {inquiries.length === 0 && (
+            <p className="rounded-[1.2rem] border border-border/70 bg-card/80 p-6 text-sm text-muted-foreground">
+              No inquiries yet. New contact-form submissions from the homepage will appear here.
+            </p>
+          )}
+          {inquiries.map((inq) => (
+            <div key={inq.id} className="rounded-[1.2rem] border border-border/70 bg-card/80 p-5">
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <div>
+                  <span className="font-semibold text-foreground">{inq.name}</span>
+                  <span className="ml-2 text-sm text-muted-foreground">{inq.email}</span>
+                </div>
+                <span className="text-xs text-muted-foreground">{new Date(inq.created_at).toLocaleString()}</span>
+              </div>
+              <p className="mt-3 whitespace-pre-wrap text-sm leading-6 text-muted-foreground">{inq.message}</p>
+              <div className="mt-4 flex gap-2">
+                <a href={`mailto:${inq.email}?subject=${encodeURIComponent("Re: your portfolio inquiry")}`} className={ghostCls}>Reply by email</a>
+                <button
+                  type="button"
+                  className={`${ghostCls} hover:border-red-400 hover:text-red-500`}
+                  onClick={async () => {
+                    if (!window.confirm("Delete this inquiry?")) return;
+                    await supabase.from("portfolio_inquiries").delete().eq("id", inq.id);
+                    await loadAll();
+                  }}
+                >
+                  Delete
+                </button>
+              </div>
+            </div>
+          ))}
         </div>
       )}
 

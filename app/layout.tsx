@@ -73,6 +73,36 @@ export default function RootLayout({
         <ThemeProvider attribute="class" defaultTheme="dark" enableSystem disableTransitionOnChange>
           {children}
         </ThemeProvider>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              "@context": "https://schema.org",
+              "@type": "Person",
+              name: "Enow Obi Nchung Egbe Gabriel",
+              alternateName: "Nchung Gabriel",
+              url: "https://gabii2178.github.io",
+              email: "mailto:nchunggabriel@gmail.com",
+              telephone: "+237683897572",
+              jobTitle: "Full Stack Software Engineer, Automation Engineer & Business Strategist",
+              image: "https://gabii2178.github.io/images/gabi1.png",
+              sameAs: ["https://github.com/Gabii2178", "https://x.com/gabii2178"],
+              knowsAbout: [
+                "Backend Engineering",
+                "Automation Engineering",
+                "AI Agents",
+                "Business Strategy",
+                "Next.js",
+                "TypeScript",
+                "Python",
+                "Laravel",
+                "Solana",
+                "Rust",
+              ],
+              address: { "@type": "PostalAddress", addressCountry: "CM" },
+            }),
+          }}
+        />
       </body>
     </html>
   );
