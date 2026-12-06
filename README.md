@@ -1,36 +1,60 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Nchung Gabriel — Portfolio
 
-## Getting Started
+Personal portfolio of **Nchung Gabriel** (GitHub: [Gabii2178](https://github.com/Gabii2178)) —
+Full Stack Software Engineer, Automation Engineer & Business Strategist.
 
-First, run the development server:
+**Live:** https://gabii2178.github.io
+
+## About
+
+A premium single-page portfolio built with Next.js: animated hero with typing
+headline, about, skills, services, featured projects (with live links),
+technology marquee, experience timeline, testimonials, insights, and a contact
+section (mailto form). Dark/light themes included.
+
+Selected work featured:
+- **SignedChange** — signed change agreements (https://signedchange.com)
+- **North Loop Coffee** — complete coffee-shop ordering system (https://north-loop-coffee.vercel.app)
+- **Qwen Studio** — private AI chat dashboard on Kaggle (Qwen3.8 27B, 2× T4)
+- **WatchDog Dashboard** — monitoring dashboard frontend
+
+## Tech stack
+
+- Next.js 16 (App Router, static export for GitHub Pages)
+- React 19, TypeScript, Tailwind CSS v4, shadcn/ui
+- Framer Motion (animations), lucide-react icons, next-themes
+
+> ⚠️ This project uses **Next.js 16** — APIs/conventions differ from earlier
+> versions. See `AGENTS.md` and the bundled docs in
+> `node_modules/next/dist/docs/` before changing framework-level code.
+
+## Run locally
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev        # http://localhost:3000
+npm run build      # production build (static export → out/)
+npm run lint
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Deployment (GitHub Pages)
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+This repo is the user site `Gabii2178.github.io`, deployed via the
+**Next.js GitHub Pages workflow** (`.github/workflows/nextjs.yml`):
+push to `main` → Actions builds the static export → publishes to Pages.
+`next.config.ts` sets `output: "export"` and `images.unoptimized` as
+required for Pages.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Structure
 
-## Learn More
+- `app/page.tsx` — page composition
+- `app/components/sections/portfolio-sections.tsx` — all sections + data
+  (projects, skills, timeline, socials)
+- `app/components/layout/site-navbar.tsx` — sticky nav with scroll-spy
+- `public/images/` — portrait + project screenshots
+- `public/resume/gabriel-resume.pdf` — downloadable resume
+  (regenerate: `python tools/make_resume.py`, needs `pip install reportlab`)
 
-To learn more about Next.js, take a look at the following resources:
+## Contact
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+hello@nchunggabriel.com · https://github.com/Gabii2178 · https://x.com/gabii2178

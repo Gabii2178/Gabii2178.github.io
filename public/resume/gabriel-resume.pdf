@@ -1,0 +1,75 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 4 0 R /Resources << /Font << /F1 5 0 R /F2 6 0 R >> >> >>
+endobj
+4 0 obj
+<< /Length 3614 >>
+stream
+BT /F2 24 Tf 1 0 0 1 52 734 Tm (NCHUNG GABRIEL) Tj ET
+BT /F1 11.5 Tf 1 0 0 1 52 697 Tm (Full Stack Software Engineer | Automation Engineer | Business Strategist) Tj ET
+BT /F1 9.5 Tf 1 0 0 1 52 679 Tm (hello@nchunggabriel.com | github.com/Gabii2178 | x.com/gabii2178) Tj ET
+BT /F1 9.5 Tf 1 0 0 1 52 657 Tm (Based in Africa, building globally \(remote-first\)) Tj ET
+BT /F2 12 Tf 1 0 0 1 52 633 Tm (SUMMARY) Tj ET
+BT /F1 10 Tf 1 0 0 1 52 612 Tm (Full Stack Software Engineer building scalable applications, intelligent automations, and business) Tj ET
+BT /F1 10 Tf 1 0 0 1 52 597 Tm (solutions. I combine software engineering with business strategy to help startups and organizations) Tj ET
+BT /F1 10 Tf 1 0 0 1 52 583 Tm (turn ideas into dependable digital products - from backend systems and APIs to polished frontends and) Tj ET
+BT /F1 10 Tf 1 0 0 1 52 568 Tm (AI-enabled workflows.) Tj ET
+BT /F2 12 Tf 1 0 0 1 52 544 Tm (CORE SKILLS) Tj ET
+BT /F1 10 Tf 1 0 0 1 52 523 Tm (Languages: PHP, JavaScript, TypeScript, Python, SQL, Rust \(learning\)) Tj ET
+BT /F1 10 Tf 1 0 0 1 52 506 Tm (Frontend: React, Next.js, HTML, CSS, Tailwind CSS) Tj ET
+BT /F1 10 Tf 1 0 0 1 52 488 Tm (Backend & Data: Node.js, Express, Flask, REST APIs, Authentication, Database Design \(MySQL,) Tj ET
+BT /F1 10 Tf 1 0 0 1 52 474 Tm (PostgreSQL, SQLite\)) Tj ET
+BT /F1 10 Tf 1 0 0 1 52 456 Tm (Automation & AI: n8n, AI Agents, Webhooks, CRM Automation, Workflow Automation) Tj ET
+BT /F1 10 Tf 1 0 0 1 52 439 Tm (Business: Business Plans, Pitch Decks, Startup Consulting, Business Models, Market Research, MVP) Tj ET
+BT /F1 10 Tf 1 0 0 1 52 424 Tm (Planning) Tj ET
+BT /F1 10 Tf 1 0 0 1 52 407 Tm (Tooling: Git, GitHub, Docker, Linux) Tj ET
+BT /F2 12 Tf 1 0 0 1 52 382 Tm (SELECTED PROJECTS) Tj ET
+BT /F2 10.5 Tf 1 0 0 1 52 359 Tm (SignedChange - signed change agreements \(signedchange.com\)) Tj ET
+BT /F1 10 Tf 1 0 0 1 52 341 Tm (Turns verbal deal changes into signed PDF agreements for employees, contractors, freelancers, and) Tj ET
+BT /F1 10 Tf 1 0 0 1 52 326 Tm (service businesses.) Tj ET
+BT /F2 10.5 Tf 1 0 0 1 52 306 Tm (North Loop Coffee - complete coffee-shop ordering system \(north-loop-coffee.vercel.app\)) Tj ET
+BT /F1 10 Tf 1 0 0 1 52 287 Tm (Next.js + TypeScript + Supabase storefront with menu, cart, pickup checkout, order tracking, and) Tj ET
+BT /F1 10 Tf 1 0 0 1 52 273 Tm (admin dashboard. Stripe-ready.) Tj ET
+BT /F2 10.5 Tf 1 0 0 1 52 252 Tm (Qwen Studio - private AI chat dashboard on Kaggle) Tj ET
+BT /F1 10 Tf 1 0 0 1 52 234 Tm (ChatGPT-style notebook UI running Qwen3.8 27B locally on 2x T4 GPUs via Ollama, with memory, thinking) Tj ET
+BT /F1 10 Tf 1 0 0 1 52 220 Tm (mode, photo uploads, and automated self-test. \(github.com/Gabii2178\)) Tj ET
+BT /F2 10.5 Tf 1 0 0 1 52 199 Tm (WatchDog Dashboard) Tj ET
+BT /F1 10 Tf 1 0 0 1 52 181 Tm (Monitoring dashboard frontend \(TypeScript\) paired with the WatchDog backend project.) Tj ET
+BT /F2 12 Tf 1 0 0 1 52 156 Tm (EXPERIENCE) Tj ET
+BT /F1 10 Tf 1 0 0 1 52 136 Tm (2018 - Started programming; early web products, systems thinking, product design.) Tj ET
+BT /F1 10 Tf 1 0 0 1 52 118 Tm (2019-2021 - Frontend development: polished interfaces and modern web products.) Tj ET
+BT /F1 10 Tf 1 0 0 1 52 101 Tm (2021-2023 - Backend engineering: scalable APIs, databases, server-side architecture.) Tj ET
+BT /F1 10 Tf 1 0 0 1 52 83 Tm (2023-2024 - Full-stack development: end-to-end products \(engineering + UX + business value\).) Tj ET
+BT /F1 10 Tf 1 0 0 1 52 66 Tm (2024-Present - Automation engineering: n8n / AI workflows and operational systems for startup teams.) Tj ET
+endstream
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+6 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+7 0 obj
+<< /Title (Nchung Gabriel - Resume) /Author (Nchung Gabriel) /Creator (portfolio/tools/make_resume.py) >>
+endobj
+xref
+0 8
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000251 00000 n 
+0000003917 00000 n 
+0000003987 00000 n 
+0000004062 00000 n 
+trailer
+<< /Size 8 /Root 1 0 R /Info 7 0 R >>
+startxref
+4183
+%%EOF

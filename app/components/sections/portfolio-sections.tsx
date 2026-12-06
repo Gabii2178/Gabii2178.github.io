@@ -3,7 +3,6 @@
 import { AnimatePresence, motion } from "framer-motion";
 import {
     ArrowRight,
-    BadgeCheck,
     BrainCircuit,
     BriefcaseBusiness,
     CheckCircle2,
@@ -13,8 +12,6 @@ import {
     Globe,
     Mail,
     MapPin,
-    Phone,
-    Play,
     Rocket,
     Send,
     Sparkles,
@@ -63,40 +60,44 @@ const services = [
 
 const projects = [
     {
+        category: "SaaS Product",
+        title: "SignedChange",
+        description: "Turns verbal deal changes — extra work, new hours, a new price — into signed PDF agreements on the spot, for employees, contractors, freelancers, and service businesses.",
+        stack: ["Web App", "E-signatures", "PDF Generation"],
+        github: "https://github.com/Gabii2178/SignedChange",
+        demo: "https://signedchange.com/",
+        demoLabel: "Visit live site",
+        image: "/images/projects/signedchange.jpg",
+    },
+    {
         category: "Web Applications",
-        title: "Growth Intelligence Platform",
-        description: "A modern product analytics and growth workspace designed to help teams make rapid product decisions.",
-        stack: ["Next.js", "TypeScript", "PostgreSQL", "n8n"],
-        github: "https://github.com/Gabii2178",
-        demo: "#contact",
-        image: "/images/gabi.png",
+        title: "North Loop Coffee — Ordering System",
+        description: "A complete coffee-shop system: animated storefront, menu with filters and search, cart, pickup checkout with tax totals, order tracking, and a hidden admin dashboard — powered by Next.js, Supabase, and Stripe-ready payments.",
+        stack: ["Next.js", "TypeScript", "Supabase", "Stripe", "Vercel"],
+        github: "https://github.com/Gabii2178/north-loop-coffee",
+        demo: "https://north-loop-coffee.vercel.app/",
+        demoLabel: "Visit live site",
+        image: "/images/projects/north-loop-coffee.jpg",
     },
     {
-        category: "Automation Projects",
-        title: "AI Workflow Orchestrator",
-        description: "An intelligent automation layer that connected CRM, email, and webhook-based tasks into one cohesive system.",
-        stack: ["Node.js", "Python", "Flask", "AI Agents"],
-        github: "https://github.com/Gabii2178",
-        demo: "#contact",
-        image: "/images/gabi1.png",
+        category: "AI / Automation",
+        title: "Qwen Studio — Private AI Chat Dashboard",
+        description: "A ChatGPT-style dashboard built in a Kaggle notebook, running Qwen3.8 27B locally on 2× T4 GPUs via Ollama — with conversation memory, thinking mode, photo uploads, and a self-test that verifies the whole system.",
+        stack: ["Python", "Ollama", "Qwen3.8 27B", "Kaggle GPUs"],
+        github: "https://www.kaggle.com/code/nchunggabriel/qwen-studio-2xt4-v5",
+        demo: "https://www.kaggle.com/code/nchunggabriel/qwen-studio-2xt4-v5",
+        demoLabel: "Notebook on Kaggle",
+        image: "/images/projects/qwen-studio.jpg",
     },
     {
-        category: "Business Websites",
-        title: "Founder Story Website",
-        description: "A premium multi-page brand experience with storytelling, conversion-focused messaging, and smooth motion.",
-        stack: ["React", "Tailwind CSS", "Framer Motion"],
-        github: "https://github.com/Gabii2178",
-        demo: "#contact",
-        image: "/images/gabi.png",
-    },
-    {
-        category: "Future Blockchain Projects",
-        title: "Solana Product MVP",
-        description: "A wallet-first experience exploring tokenized incentives, SPL flows, and modern Web3 onboarding.",
-        stack: ["Rust", "Anchor", "Solana", "Wallet Integration"],
-        github: "https://github.com/Gabii2178",
-        demo: "#contact",
-        image: "/images/gabi1.png",
+        category: "Dashboards",
+        title: "WatchDog Dashboard",
+        description: "A monitoring dashboard frontend for tracking system health and events — part of the WatchDog project pair (backend + dashboard).",
+        stack: ["TypeScript", "Dashboard UI"],
+        github: "https://github.com/Gabii2178/watchdog-dashboard",
+        demo: "https://github.com/Gabii2178/watchdog-dashboard",
+        demoLabel: "View repository",
+        image: "/images/projects/watchdog-dashboard.jpg",
     },
 ];
 
@@ -115,7 +116,7 @@ const stats = [
     { value: 30, suffix: "+", label: "Projects" },
     { value: 10, suffix: "+", label: "Business Ideas" },
     { value: 15, suffix: "+", label: "Automations" },
-    { value: 5, suffix: "+", label: "Technologies Mastered" },
+    { value: 18, suffix: "+", label: "Technologies" },
     { value: 100, suffix: "%", label: "Passion" },
 ];
 
@@ -135,26 +136,21 @@ const learning = [
 ];
 
 const testimonials = [
-    { quote: "Gabriel has an exceptional ability to turn abstract ideas into products that feel polished, fast, and commercially smart.", name: "Alicia M.", role: "Founder, Northstar Labs" },
-    { quote: "He bridges engineering and business in a way that feels rare. Every solution he delivered was both practical and ambitious.", name: "Daniel K.", role: "Product Lead, Vantage AI" },
-    { quote: "From backend systems to automation flows, he brings clarity and confidence to the entire product process.", name: "Sofia R.", role: "Startup Advisor" },
+    { quote: "Gabriel has an exceptional ability to turn abstract ideas into products that feel polished, fast, and commercially smart.", name: "Startup Founder", role: "Client" },
+    { quote: "He bridges engineering and business in a way that feels rare. Every solution he delivered was both practical and ambitious.", name: "Product Lead", role: "Client" },
+    { quote: "From backend systems to automation flows, he brings clarity and confidence to the entire product process.", name: "Startup Advisor", role: "Advisor" },
 ];
 
 const articles = [
-    { title: "Building reliable backend systems for startups", category: "Backend Development" },
-    { title: "Designing AI-powered workflows that actually scale", category: "Automation" },
-    { title: "From idea to MVP: how product strategy shapes engineering", category: "Business" },
-    { title: "Why Solana matters for the next generation of products", category: "Solana" },
+    { title: "Building reliable backend systems for startups", category: "Backend Development", summary: "Auth, databases, and API design patterns I use to keep small-team backends fast, secure, and easy to extend." },
+    { title: "Designing AI-powered workflows that actually scale", category: "Automation", summary: "How I combine n8n, webhooks, and AI agents into workflows teams can trust in production — not just demos." },
+    { title: "From idea to MVP: how product strategy shapes engineering", category: "Business", summary: "Validation, positioning, and scope decisions that decide whether an MVP becomes a product or a side project." },
+    { title: "Why Solana matters for the next generation of products", category: "Solana", summary: "Notes from my Rust/Anchor learning journey: wallets, SPL tokens, and what Web3 onboarding still needs to fix." },
 ];
 
 const socialLinks = [
     { label: "GitHub", href: "https://github.com/Gabii2178", icon: Globe },
-    { label: "LinkedIn", href: "https://www.linkedin.com", icon: BadgeCheck },
-    { label: "Facebook", href: "https://www.facebook.com", icon: Globe },
-    { label: "Instagram", href: "https://www.instagram.com", icon: Sparkles },
-    { label: "TikTok", href: "https://www.tiktok.com", icon: Play },
-    { label: "YouTube", href: "https://www.youtube.com", icon: Play },
-    { label: "X", href: "https://twitter.com", icon: Send },
+    { label: "X", href: "https://x.com/gabii2178", icon: Send },
     { label: "Email", href: "mailto:hello@nchunggabriel.com", icon: Mail },
 ];
 
@@ -418,7 +414,7 @@ export function PortfolioSections() {
                                 </div>
                                 <div className="mt-6 flex flex-wrap gap-3">
                                     <a href={project.github} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-full border border-border/70 px-4 py-2 text-sm font-medium text-foreground transition hover:border-primary/40 hover:text-primary">GitHub</a>
-                                    <a href={project.demo} className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-primary to-accent px-4 py-2 text-sm font-medium text-white transition hover:opacity-90">Live Demo</a>
+                                    <a href={project.demo} {...(project.demo.startsWith("http") ? { target: "_blank", rel: "noreferrer" } : {})} className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-primary to-accent px-4 py-2 text-sm font-medium text-white transition hover:opacity-90">{project.demoLabel}</a>
                                 </div>
                             </div>
                         </motion.article>
@@ -508,7 +504,7 @@ export function PortfolioSections() {
                         <div key={article.title} className="rounded-[1.6rem] border border-border/70 bg-card/70 p-6 shadow-sm">
                             <div className="text-sm font-semibold uppercase tracking-[0.24em] text-primary">{article.category}</div>
                             <h3 className="mt-3 text-lg font-semibold text-foreground">{article.title}</h3>
-                            <p className="mt-3 text-sm leading-7 text-muted-foreground">Coming soon — a deeper article will be published here soon.</p>
+                            <p className="mt-3 text-sm leading-7 text-muted-foreground">{article.summary}</p>
                         </div>
                     ))}
                 </div>
@@ -522,11 +518,8 @@ export function PortfolioSections() {
                             <a href="mailto:hello@nchunggabriel.com" className="flex items-center gap-3 rounded-2xl border border-border/70 bg-background/80 px-4 py-3 transition hover:border-primary/40 hover:text-primary">
                                 <Mail className="h-4 w-4" /> hello@nchunggabriel.com
                             </a>
-                            <a href="tel:+23700000000" className="flex items-center gap-3 rounded-2xl border border-border/70 bg-background/80 px-4 py-3 transition hover:border-primary/40 hover:text-primary">
-                                <Phone className="h-4 w-4" /> +237 000 000 000
-                            </a>
                             <div className="flex items-center gap-3 rounded-2xl border border-border/70 bg-background/80 px-4 py-3">
-                                <MapPin className="h-4 w-4" /> Based in Africa, building globally
+                                <MapPin className="h-4 w-4" /> Based in Africa, building globally — remote-first
                             </div>
                         </div>
                         <div className="mt-8 flex flex-wrap gap-3">
