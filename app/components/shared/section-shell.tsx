@@ -23,7 +23,10 @@ export function SectionShell({
             <motion.div
                 initial={{ opacity: 0, y: 24 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.2 }}
+                // amount: 0 (not 0.2) — tall sections (e.g. Projects, ~4700px)
+                // can never be 20% visible on laptop/phone viewports, which
+                // would leave them permanently invisible. Trigger on first pixel.
+                viewport={{ once: true, amount: 0 }}
                 transition={{ duration: 0.5 }}
                 className={`mx-auto flex max-w-6xl flex-col ${align === "center" ? "items-center text-center" : "items-start text-left"}`}
             >
