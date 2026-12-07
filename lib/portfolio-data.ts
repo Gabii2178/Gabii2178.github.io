@@ -169,9 +169,9 @@ export const DEFAULT_PROJECTS: Project[] = [
 ];
 
 export const DEFAULT_SKILLS: SkillGroup[] = [
+  { id: "backend", title: "Backend & Data", items: ["PHP", "Node.js", "Express", "Flask", "REST APIs", "Authentication", "Database Design"], sortOrder: -1 },
   { id: "lang", title: "Programming Languages", items: ["PHP", "JavaScript", "TypeScript", "Python", "SQL"], sortOrder: 0 },
   { id: "frontend", title: "Frontend", items: ["React", "Next.js", "HTML", "CSS", "Tailwind CSS"], sortOrder: 1 },
-  { id: "backend", title: "Backend & Data", items: ["PHP", "Node.js", "Express", "Flask", "REST APIs", "Authentication", "Database Design"], sortOrder: 2 },
   { id: "automation", title: "Automation", items: ["n8n", "AI Agents", "API Integration", "Webhooks", "CRM Automation", "Workflow Automation"], sortOrder: 3 },
   { id: "business", title: "Business", items: ["Business Plans", "Pitch Decks", "Startup Consulting", "Business Models", "Market Research", "Product Validation", "MVP Planning"], sortOrder: 4 },
   { id: "blockchain", title: "Blockchain (Currently Learning)", items: ["Solana", "Rust", "Anchor", "SPL Tokens", "Wallet Integration", "Smart Contracts"], sortOrder: 5 },

@@ -70,6 +70,7 @@ draw.text((90, 150), "NCHUNG GABRIEL", font=font(64), fill=(255, 255, 255))
 draw.text((90, 230), "Full Stack Software Engineer", font=font(34, bold=False), fill=(147, 197, 253))
 draw.text((90, 275), "Automation Engineer  ·  Business Strategist", font=font(34, bold=False), fill=(203, 213, 225))
 draw.text((90, 330), "Enow Obi Nchung Egbe Gabriel", font=font(24, bold=False), fill=(148, 163, 184))
+draw.text((90, 364), "Yaounde, Cameroon  ·  Remote-first, worldwide", font=font(20, bold=False), fill=(100, 116, 139))
 draw.text((90, 540), "SignedChange  ·  North Loop Coffee  ·  Bayangi AI", font=font(22, bold=False), fill=(100, 116, 139))
 
 og.save(OG_OUT, optimize=True)

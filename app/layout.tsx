@@ -84,7 +84,7 @@ export default function RootLayout({
               url: "https://gabii2178.github.io",
               email: "mailto:nchunggabriel@gmail.com",
               telephone: "+237683897572",
-              jobTitle: "Full Stack Software Engineer, Automation Engineer & Business Strategist",
+              jobTitle: "Backend Specialist & Full Stack Engineer, Automation Engineer & Business Strategist",
               image: "https://gabii2178.github.io/images/gabi1.png",
               sameAs: ["https://github.com/Gabii2178", "https://x.com/gabii2178"],
               knowsAbout: [
@@ -99,7 +99,7 @@ export default function RootLayout({
                 "Solana",
                 "Rust",
               ],
-              address: { "@type": "PostalAddress", addressCountry: "CM" },
+              address: { "@type": "PostalAddress", addressLocality: "Yaoundé", addressCountry: "CM" },
             }),
           }}
         />

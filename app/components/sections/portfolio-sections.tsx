@@ -38,10 +38,11 @@ import {
     type SkillGroup,
 } from "@/lib/portfolio-data";
 import { supabase } from "@/lib/supabase";
+import { BrandIcon, TECH_ICON_SLUGS } from "@/app/components/shared/brand-icon";
 
 const services = [
+    { title: "Backend Development", description: "My core specialty: reliable APIs, services, and database systems crafted for speed, security, and scale.", icon: Database },
     { title: "Full Stack Development", description: "Premium web products built from idea to launch with maintainable architecture and elegant UX.", icon: Code2 },
-    { title: "Backend Development", description: "Reliable APIs, services, and database systems crafted for speed, security, and scale.", icon: Database },
     { title: "Frontend Development", description: "Thoughtful interfaces with strong visual systems, polished interactions, and conversion focus.", icon: Sparkles },
     { title: "API Development", description: "Integrations and platform APIs that connect product experiences to real business processes.", icon: Cpu },
     { title: "Automation Engineering", description: "Complex workflows, CRM flows, and AI-enabled automations that remove friction from day-to-day execution.", icon: BrainCircuit },
@@ -98,7 +99,7 @@ function TypingHeadline() {
     const [deleting, setDeleting] = useState(false);
 
     useEffect(() => {
-        const words = ["Full Stack Software Engineer", "Automation Engineer", "Business Strategist", "Future Solana Developer"];
+        const words = ["Backend Specialist & Full Stack Engineer", "Automation Engineer", "Business Strategist", "Future Solana Developer"];
         const timeout = window.setTimeout(() => {
             const word = words[currentWord];
             if (!deleting) {
@@ -219,15 +220,16 @@ export function PortfolioSections() {
 
     const socialLinks = useMemo(() => {
         const s = settings.socials;
-        const list: { label: string; href: string; icon: typeof Globe }[] = [];
-        if (s.github) list.push({ label: "GitHub", href: s.github, icon: Globe });
-        if (s.x) list.push({ label: "X", href: s.x, icon: Send });
-        if (s.linkedin) list.push({ label: "LinkedIn", href: s.linkedin, icon: BriefcaseBusiness });
-        if (s.facebook) list.push({ label: "Facebook", href: s.facebook, icon: Users });
-        if (s.instagram) list.push({ label: "Instagram", href: s.instagram, icon: Camera });
-        if (s.tiktok) list.push({ label: "TikTok", href: s.tiktok, icon: Play });
-        if (s.youtube) list.push({ label: "YouTube", href: s.youtube, icon: Play });
-        list.push({ label: "Email", href: `mailto:${settings.email}`, icon: Mail });
+        // slug = official logo file in public/icons/social/<slug>.svg ("" => use Mail icon)
+        const list: { label: string; href: string; slug: string }[] = [];
+        if (s.github) list.push({ label: "GitHub", href: s.github, slug: "social/github" });
+        if (s.x) list.push({ label: "X", href: s.x, slug: "social/x" });
+        if (s.linkedin) list.push({ label: "LinkedIn", href: s.linkedin, slug: "social/linkedin" });
+        if (s.facebook) list.push({ label: "Facebook", href: s.facebook, slug: "social/facebook" });
+        if (s.instagram) list.push({ label: "Instagram", href: s.instagram, slug: "social/instagram" });
+        if (s.tiktok) list.push({ label: "TikTok", href: s.tiktok, slug: "social/tiktok" });
+        if (s.youtube) list.push({ label: "YouTube", href: s.youtube, slug: "social/youtube" });
+        list.push({ label: "Email", href: `mailto:${settings.email}`, slug: "" });
         return list;
     }, [settings]);
 
@@ -311,14 +313,11 @@ export function PortfolioSections() {
                             </a>
                         </div>
                         <div className="mt-8 flex flex-wrap gap-3">
-                            {socialLinks.slice(0, 6).map((item) => {
-                                const Icon = item.icon;
-                                return (
-                                    <a key={item.label} href={item.href} target="_blank" rel="noreferrer" aria-label={item.label} className="rounded-full border border-border/70 bg-background/70 p-3 text-muted-foreground transition hover:-translate-y-0.5 hover:border-primary/40 hover:text-primary">
-                                        <Icon className="h-4 w-4" />
-                                    </a>
-                                );
-                            })}
+                            {socialLinks.slice(0, 6).map((item) => (
+                                <a key={item.label} href={item.href} target="_blank" rel="noreferrer" aria-label={item.label} className="rounded-full border border-border/70 bg-background/70 p-3 text-muted-foreground transition hover:-translate-y-0.5 hover:border-primary/40 hover:text-primary">
+                                    {item.slug ? <BrandIcon src={`/icons/${item.slug}.svg`} className="h-4 w-4" /> : <Mail className="h-4 w-4" />}
+                                </a>
+                            ))}
                         </div>
                     </motion.div>
 
@@ -330,7 +329,7 @@ export function PortfolioSections() {
                                 <div className="pointer-events-none absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 px-6 pb-6">
                                     <div>
                                         <div className="text-sm font-semibold tracking-wide text-foreground">{FULL_NAME}</div>
-                                        <div className="mt-0.5 text-[0.7rem] font-medium uppercase tracking-[0.24em] text-muted-foreground">Nchung Gabriel · Building globally</div>
+                                        <div className="mt-0.5 text-[0.7rem] font-medium uppercase tracking-[0.24em] text-muted-foreground">Yaoundé, Cameroon · Building globally</div>
                                     </div>
                                     <div className="hidden shrink-0 rounded-full border border-border/70 bg-background/80 px-3 py-1.5 text-xs font-semibold text-foreground backdrop-blur sm:block">
                                         2027 → Entrepreneurship
@@ -350,17 +349,20 @@ export function PortfolioSections() {
                 </div>
             </section>
 
-            <SectionShell id="about" eyebrow="About" title="A builder who unites engineering, strategy, and product intuition." description="I design systems that are both technically strong and commercially meaningful, helping ideas become dependable digital products.">
+            <SectionShell id="about" tint="blue" eyebrow="About" title="A builder who unites engineering, strategy, and product intuition." description="I design systems that are both technically strong and commercially meaningful, helping ideas become dependable digital products.">
                 <div className="grid gap-6 lg:grid-cols-[1.05fr_0.95fr]">
                     <motion.div initial={{ opacity: 0, y: 18 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.2 }} transition={{ duration: 0.45 }} className="rounded-[2rem] border border-border/70 bg-gradient-to-br from-primary/10 via-background/80 to-accent/10 p-8 shadow-[0_20px_60px_rgba(37,99,235,0.08)]">
                         <p className="text-lg leading-8 text-muted-foreground">
                             I’m <span className="font-medium text-foreground">{FULL_NAME}</span> — most people know me as <span className="font-medium text-foreground">Nchung Gabriel</span>. I started programming in <span className="font-medium text-foreground">2023</span> with HTML, CSS, and PHP, building small projects like todo list apps and mini websites while studying along the way. That habit — <span className="font-medium text-foreground">learn by building</span> — still drives everything I ship.
                         </p>
                         <p className="mt-4 text-lg leading-8 text-muted-foreground">
-                            Today I build full-stack web products, backend systems, and automations that solve real business problems: SignedChange turns verbal deal changes into signed records; North Loop Coffee is a complete ordering system; Bayangi AI preserves the Kenyang language digitally; and Qwen Studio runs a 27B AI model on free Kaggle GPUs.
+                            Today I build full-stack web products, backend systems, and automations that solve real business problems: SignedChange turns verbal deal changes into signed records; North Loop Coffee is a complete ordering system; Bayangi AI preserves the Kenyang language digitally; and Qwen Studio runs a 27B AI model on free Kaggle GPUs. My core specialty is <span className="font-medium text-foreground">backend engineering</span> — APIs, data models, authentication, and the automation systems other products depend on.
                         </p>
                         <p className="mt-4 text-lg leading-8 text-muted-foreground">
                             My next chapter is <span className="font-medium text-foreground">2027</span>: entrepreneurship — selling digital products online — and developing a focused <span className="font-medium text-foreground">crypto, finance, or trading</span> project, working alongside specialists in each niche.
+                        </p>
+                        <p className="mt-4 text-sm text-muted-foreground">
+                            📍 Based in <span className="font-medium text-foreground">Yaoundé, Cameroon</span> — remote-first, working with clients worldwide.
                         </p>
                     </motion.div>
                     <motion.div initial={{ opacity: 0, y: 18 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.2 }} transition={{ duration: 0.45, delay: 0.08 }} className="grid gap-4 sm:grid-cols-2">
@@ -384,14 +386,15 @@ export function PortfolioSections() {
                 </div>
             </SectionShell>
 
-            <SectionShell id="skills" eyebrow="Skills" title="A multidisciplinary toolkit built for modern products." description="I blend architecture, product thinking, and execution to create solutions that feel premium and perform exceptionally well.">
+            <SectionShell id="skills" tint="cyan" eyebrow="Skills" title="A multidisciplinary toolkit built for modern products." description="I blend architecture, product thinking, and execution to create solutions that feel premium and perform exceptionally well.">
                 <div className="grid gap-6 lg:grid-cols-3">
                     {skillGroups.map((group, index) => (
                         <motion.div key={group.title} initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.2 }} transition={{ duration: 0.4, delay: index * 0.05 }} className="rounded-[1.8rem] border border-border/70 bg-card/70 p-6 shadow-[0_20px_60px_rgba(15,23,42,0.06)]">
                             <h3 className="text-xl font-semibold text-foreground">{group.title}</h3>
                             <div className="mt-5 flex flex-wrap gap-2">
                                 {group.items.map((skill) => (
-                                    <span key={skill} className="rounded-full border border-border/70 bg-background/70 px-3 py-1.5 text-sm text-muted-foreground">
+                                    <span key={skill} className="inline-flex items-center gap-1.5 rounded-full border border-border/70 bg-background/70 px-3 py-1.5 text-sm text-muted-foreground">
+                                        {TECH_ICON_SLUGS[skill] && <BrandIcon src={`/icons/tech/${TECH_ICON_SLUGS[skill]}.svg`} className="h-4 w-4" />}
                                         {skill}
                                     </span>
                                 ))}
@@ -401,7 +404,7 @@ export function PortfolioSections() {
                 </div>
             </SectionShell>
 
-            <SectionShell id="services" eyebrow="Services" title="Services designed for founders, teams, and ambitious brands." description="Whether you need a scaled platform, a polished marketing website, or intelligent automation, I build with strategy in mind.">
+            <SectionShell id="services" tint="violet" eyebrow="Services" title="Services designed for founders, teams, and ambitious brands." description="Whether you need a scaled platform, a polished marketing website, or intelligent automation, I build with strategy in mind.">
                 <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
                     {services.map((service, index) => {
                         const Icon = service.icon;
@@ -416,7 +419,7 @@ export function PortfolioSections() {
                 </div>
             </SectionShell>
 
-            <SectionShell id="projects" eyebrow="Featured Projects" title="A portfolio shaped by product thinking, craftsmanship, and modern execution." description="Work organized by what it is: web development, automation, business strategy, and blockchain. Click any project to read more.">
+            <SectionShell id="projects" tint="blue" eyebrow="Featured Projects" title="A portfolio shaped by product thinking, craftsmanship, and modern execution." description="Work organized by what it is: web development, automation, business strategy, and blockchain. Click any project to read more.">
                 {featuredProject && (
                     <motion.article initial={{ opacity: 0, y: 18 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.2 }} transition={{ duration: 0.45 }} className="group mb-10 overflow-hidden rounded-[2rem] border border-primary/25 bg-gradient-to-br from-primary/10 via-card/80 to-accent/10 shadow-[0_24px_80px_rgba(37,99,235,0.12)]">
                         <div className="grid md:grid-cols-2">
@@ -444,7 +447,7 @@ export function PortfolioSections() {
                                 <p className="mt-3 flex-1 text-sm leading-7 text-muted-foreground">{featuredProject.description}</p>
                                 <div className="mt-5 flex flex-wrap gap-2">
                                     {featuredProject.stack.map((item) => (
-                                        <span key={item} className="rounded-full border border-border/70 bg-background/70 px-2.5 py-1 text-xs font-medium text-muted-foreground">{item}</span>
+                                        <span key={item} className="inline-flex items-center gap-1.5 rounded-full border border-border/70 bg-background/70 px-2.5 py-1 text-xs font-medium text-muted-foreground">{TECH_ICON_SLUGS[item] && <BrandIcon src={`/icons/tech/${TECH_ICON_SLUGS[item]}.svg`} className="h-3.5 w-3.5" />}{item}</span>
                                     ))}
                                 </div>
                                 <div className="mt-6 flex flex-wrap gap-3">
@@ -511,7 +514,7 @@ export function PortfolioSections() {
                                     <p className="mt-3 text-sm leading-7 text-muted-foreground">{project.description}</p>
                                     <div className="mt-5 flex flex-wrap gap-2">
                                         {project.stack.map((item) => (
-                                            <span key={item} className="rounded-full border border-border/70 bg-background/70 px-2.5 py-1 text-xs font-medium text-muted-foreground">{item}</span>
+                                            <span key={item} className="inline-flex items-center gap-1.5 rounded-full border border-border/70 bg-background/70 px-2.5 py-1 text-xs font-medium text-muted-foreground">{TECH_ICON_SLUGS[item] && <BrandIcon src={`/icons/tech/${TECH_ICON_SLUGS[item]}.svg`} className="h-3.5 w-3.5" />}{item}</span>
                                         ))}
                                     </div>
                                     <div className="mt-6 flex flex-wrap gap-3">
@@ -532,11 +535,12 @@ export function PortfolioSections() {
                 )}
             </SectionShell>
 
-            <SectionShell id="technologies" eyebrow="Technologies" title="A stack that supports fast iteration and long-term growth." description="I work across modern product infrastructure, from frontend systems to automation layers and emerging blockchain tooling.">
+            <SectionShell id="technologies" tint="cyan" eyebrow="Technologies" title="A stack that supports fast iteration and long-term growth." description="I work across modern product infrastructure, from frontend systems to automation layers and emerging blockchain tooling.">
                 <div className="overflow-hidden rounded-[2rem] border border-border/70 bg-card/70 py-5 shadow-[0_20px_60px_rgba(15,23,42,0.06)]">
                     <div className="marquee flex w-max gap-3 whitespace-nowrap">
                         {[...allTechs, ...allTechs].map((item, index) => (
-                            <span key={`${item}-${index}`} className="rounded-full border border-border/70 bg-background/80 px-4 py-2 text-sm font-medium text-foreground">
+                            <span key={`${item}-${index}`} className="inline-flex items-center gap-2 rounded-full border border-border/70 bg-background/80 px-4 py-2 text-sm font-medium text-foreground">
+                                {TECH_ICON_SLUGS[item] && <BrandIcon src={`/icons/tech/${TECH_ICON_SLUGS[item]}.svg`} className="h-4 w-4" />}
                                 {item}
                             </span>
                         ))}
@@ -544,7 +548,7 @@ export function PortfolioSections() {
                 </div>
             </SectionShell>
 
-            <SectionShell id="experience" eyebrow="Experience Timeline" title="A path shaped by curiosity, craft, and strategic execution." description="Every phase of my growth has strengthened how I build products and solve problems.">
+            <SectionShell id="experience" tint="violet" eyebrow="Experience Timeline" title="A path shaped by curiosity, craft, and strategic execution." description="Every phase of my growth has strengthened how I build products and solve problems.">
                 <div className="relative mt-8 space-y-6 before:absolute before:left-4 before:top-0 before:h-full before:w-px before:bg-gradient-to-b before:from-primary before:via-secondary before:to-accent sm:before:left-1/2">
                     {timeline.map((item, index) => (
                         <motion.div key={item.title} initial={{ opacity: 0, y: 18 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.25 }} transition={{ duration: 0.35, delay: index * 0.04 }} className={`relative rounded-[1.6rem] border border-border/70 bg-card/70 p-6 shadow-sm sm:w-[calc(50%-1.5rem)] ${index % 2 === 0 ? "sm:mr-auto" : "sm:ml-auto"}`}>
@@ -557,7 +561,7 @@ export function PortfolioSections() {
                 </div>
             </SectionShell>
 
-            <SectionShell id="why-work-with-me" eyebrow="Why Work With Me" title="Because I bring more than implementation — I bring strategy, clarity, and momentum." description="I build products the way ambitious founders want them built: thoughtful, scalable, and ready for growth.">
+            <SectionShell id="why-work-with-me" tint="blue" eyebrow="Why Work With Me" title="Because I bring more than implementation — I bring strategy, clarity, and momentum." description="I build products the way ambitious founders want them built: thoughtful, scalable, and ready for growth.">
                 <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
                     {reasons.map((reason) => (
                         <div key={reason} className="rounded-[1.6rem] border border-border/70 bg-background/70 p-6 shadow-sm">
@@ -570,7 +574,7 @@ export function PortfolioSections() {
                 </div>
             </SectionShell>
 
-            <SectionShell id="stats" eyebrow="Statistics" title="The combination of craft, depth, and ambition is reflected in the work." description="I’m driven by building meaningful products and solving problems that matter.">
+            <SectionShell id="stats" tint="cyan" eyebrow="Statistics" title="The combination of craft, depth, and ambition is reflected in the work." description="I’m driven by building meaningful products and solving problems that matter.">
                 <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-5">
                     {stats.map((stat) => (
                         <AnimatedCounter key={stat.label} value={stat.value} suffix={stat.suffix} label={stat.label} />
@@ -578,7 +582,7 @@ export function PortfolioSections() {
                 </div>
             </SectionShell>
 
-            <SectionShell id="learning" eyebrow="Learning Journey" title="Continuously expanding into the next frontier of software and product innovation." description="My current learning focus is building deeper fluency in Solana, Rust, and modern Web3 development.">
+            <SectionShell id="learning" tint="violet" eyebrow="Learning Journey" title="Continuously expanding into the next frontier of software and product innovation." description="My current learning focus is building deeper fluency in Solana, Rust, and modern Web3 development.">
                 <div className="grid gap-6 md:grid-cols-3">
                     {learning.map((item) => (
                         <div key={item.title} className="rounded-[1.8rem] border border-border/70 bg-gradient-to-br from-background/80 to-primary/5 p-7 shadow-sm">
@@ -589,7 +593,7 @@ export function PortfolioSections() {
                 </div>
             </SectionShell>
 
-            <SectionShell id="goals" eyebrow="2027 Vision" title="Next chapter: entrepreneurship, online sales, and a crypto/finance product." description="Where I'm heading in 2027 — building products to sell online, developing in crypto, finance, or trading, and collaborating with specialists in each niche.">
+            <SectionShell id="goals" tint="cyan" eyebrow="2027 Vision" title="Next chapter: entrepreneurship, online sales, and a crypto/finance product." description="Where I'm heading in 2027 — building products to sell online, developing in crypto, finance, or trading, and collaborating with specialists in each niche.">
                 <div className="grid gap-6 md:grid-cols-3">
                     {[
                         { icon: Rocket, title: "Build & sell online", text: "Move into entrepreneurship: launch digital products and services that sell online — starting from proven builds like SignedChange — and turn engineering into income.", tag: "Entrepreneurship" },
@@ -609,7 +613,7 @@ export function PortfolioSections() {
                 </p>
             </SectionShell>
 
-            <SectionShell id="testimonials" eyebrow="Testimonials" title="A reputation built on trust, quality, and thoughtful execution." description="The work speaks through the kind of relationships it creates.">
+            <SectionShell id="testimonials" tint="blue" eyebrow="Testimonials" title="A reputation built on trust, quality, and thoughtful execution." description="The work speaks through the kind of relationships it creates.">
                 <div className="rounded-[2rem] border border-border/70 bg-gradient-to-br from-primary/10 via-background/70 to-accent/10 p-8 shadow-[0_20px_60px_rgba(15,23,42,0.06)]">
                     <AnimatePresence mode="wait">
                         <motion.blockquote key={testimonials[activeTestimonial].name} initial={{ opacity: 0, x: 16 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -16 }} transition={{ duration: 0.35 }} className="max-w-3xl">
@@ -628,7 +632,7 @@ export function PortfolioSections() {
                 </div>
             </SectionShell>
 
-            <SectionShell id="blog" eyebrow="Blog / Articles" title="Ideas, notes, and perspectives I’m sharing as I continue to grow." description="A space for deeper thinking on backend systems, automation, AI, business, and future product directions.">
+            <SectionShell id="blog" tint="violet" eyebrow="Blog / Articles" title="Ideas, notes, and perspectives I’m sharing as I continue to grow." description="A space for deeper thinking on backend systems, automation, AI, business, and future product directions.">
                 <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-4">
                     {articles.map((article) => (
                         <div key={article.title} className="rounded-[1.6rem] border border-border/70 bg-card/70 p-6 shadow-sm">
@@ -640,7 +644,7 @@ export function PortfolioSections() {
                 </div>
             </SectionShell>
 
-            <SectionShell id="contact" eyebrow="Contact" title="Let’s build something valuable and lasting together." description="I’m open to freelance work, product partnerships, consulting, and select startup conversations.">
+            <SectionShell id="contact" tint="cyan" eyebrow="Contact" title="Let’s build something valuable and lasting together." description="I’m open to freelance work, product partnerships, consulting, and select startup conversations.">
                 <div className="grid gap-8 lg:grid-cols-[0.95fr_1.05fr]">
                     <motion.div initial={{ opacity: 0, y: 18 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.2 }} transition={{ duration: 0.35 }} className="rounded-[2rem] border border-border/70 bg-gradient-to-br from-background/90 to-primary/5 p-8 shadow-[0_20px_60px_rgba(15,23,42,0.06)]">
                         <h3 className="text-2xl font-semibold text-foreground">Reach out</h3>
@@ -654,18 +658,18 @@ export function PortfolioSections() {
                                 </a>
                             )}
                             <div className="flex items-center gap-3 rounded-2xl border border-border/70 bg-background/80 px-4 py-3">
-                                <MapPin className="h-4 w-4" /> Based in Africa, building globally — remote-first
+                                <MapPin className="h-4 w-4" /> Yaoundé, Cameroon — building globally (remote-first)
                             </div>
                         </div>
                         <div className="mt-8 flex flex-wrap gap-3">
-                            {socialLinks.map((item) => {
-                                const Icon = item.icon;
-                                return (
-                                    <a key={item.label} href={item.href} target="_blank" rel="noreferrer" className="rounded-full border border-border/70 bg-background/80 px-3 py-2 text-sm text-muted-foreground transition hover:border-primary/40 hover:text-primary">
-                                        <span className="inline-flex items-center gap-2"><Icon className="h-4 w-4" /> {item.label}</span>
-                                    </a>
-                                );
-                            })}
+                            {socialLinks.map((item) => (
+                                <a key={item.label} href={item.href} target="_blank" rel="noreferrer" className="rounded-full border border-border/70 bg-background/80 px-3 py-2 text-sm text-muted-foreground transition hover:border-primary/40 hover:text-primary">
+                                    <span className="inline-flex items-center gap-2">
+                                        {item.slug ? <BrandIcon src={`/icons/${item.slug}.svg`} className="h-4 w-4" /> : <Mail className="h-4 w-4" />}
+                                        {item.label}
+                                    </span>
+                                </a>
+                            ))}
                         </div>
                     </motion.div>
 
@@ -729,7 +733,7 @@ export function PortfolioSections() {
                                 <p className="mt-4 text-base leading-8 text-muted-foreground">{selectedProject.description}</p>
                                 <div className="mt-6 flex flex-wrap gap-2">
                                     {selectedProject.stack.map((item) => (
-                                        <span key={item} className="rounded-full border border-border/70 bg-background/70 px-3 py-1.5 text-xs font-medium text-muted-foreground">{item}</span>
+                                        <span key={item} className="inline-flex items-center gap-1.5 rounded-full border border-border/70 bg-background/70 px-3 py-1.5 text-xs font-medium text-muted-foreground">{TECH_ICON_SLUGS[item] && <BrandIcon src={`/icons/tech/${TECH_ICON_SLUGS[item]}.svg`} className="h-4 w-4" />}{item}</span>
                                     ))}
                                 </div>
                                 <div className="mt-8 flex flex-wrap gap-3">
@@ -766,6 +770,7 @@ export function PortfolioSections() {
                         <div className="text-lg font-semibold text-foreground">Nchung Gabriel</div>
                         <p className="mt-2 text-sm text-muted-foreground">Full Stack Software Engineer • Automation Engineer • Business Strategist • Future Solana Developer</p>
                         <p className="mt-1 text-xs text-muted-foreground/80">{FULL_NAME}</p>
+                        <p className="mt-0.5 text-xs text-muted-foreground/80">Yaoundé, Cameroon</p>
                     </div>
                     <div className="flex flex-wrap items-center gap-4 text-sm text-muted-foreground">
                         <a href="#home" className="transition hover:text-foreground">Home</a>
