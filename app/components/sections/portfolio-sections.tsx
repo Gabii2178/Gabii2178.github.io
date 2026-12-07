@@ -49,12 +49,11 @@ const services = [
 ];
 
 const timeline = [
-    { title: "Started Programming", period: "2018", description: "Built early web products and experimented with systems thinking and product design." },
-    { title: "Frontend Development", period: "2019 — 2021", description: "Crafted polished interfaces, marketing experiences, and modern web products." },
-    { title: "Backend Development", period: "2021 — 2023", description: "Shaped scalable APIs, databases, and reliable server-side architecture." },
-    { title: "Full Stack Development", period: "2023 — 2024", description: "Delivered end-to-end products combining engineering, UX, and business value." },
-    { title: "Automation Engineering", period: "2024 — Present", description: "Built intelligent workflows, AI automations, and operational systems for startup teams." },
-    { title: "Learning Solana", period: "2025 — Present", description: "Expanding into blockchain development with Rust, Anchor, and Web3 product thinking." },
+    { title: "Started Programming", period: "2023", description: "Began with HTML, CSS, and PHP basics. Built my first small projects — todo list apps and mini websites — learning by doing and studying along the way." },
+    { title: "Backend & Full-Stack Foundations", period: "2024", description: "JavaScript/TypeScript, Node.js, databases, and REST APIs. Moved from static pages to real applications with data, authentication, and business logic." },
+    { title: "Full-Stack Products & Automation", period: "2025", description: "React/Next.js frontends, n8n workflows, webhooks, and AI integrations. Started turning ideas into complete, usable products." },
+    { title: "Products in Production", period: "2026", description: "SignedChange live for contractors, freelancers, and employers; North Loop Coffee ordering system; Qwen Studio AI dashboard on Kaggle GPUs; Bayangi AI language platform in progress — while deepening Solana/Rust skills." },
+    { title: "Goals: Entrepreneurship × Crypto & Finance", period: "2027 →", description: "Move toward entrepreneurship: sell digital products online, develop a focused project in crypto, finance, or trading, and collaborate with specialists in each niche." },
 ];
 
 const stats = [
@@ -121,7 +120,7 @@ function TypingHeadline() {
         return () => window.clearTimeout(timeout);
     }, [currentWord, deleting, displayed]);
 
-    return <span className="block text-transparent bg-gradient-to-r from-primary via-secondary to-accent bg-clip-text">{displayed}|</span>;
+    return <span className="text-gradient-animated block">{displayed}|</span>;
 }
 
 function AnimatedCounter({ value, suffix, label }: { value: number; suffix: string; label: string }) {
@@ -293,6 +292,7 @@ export function PortfolioSections() {
                         <h1 className="text-4xl font-semibold tracking-tight text-foreground sm:text-5xl lg:text-6xl">
                             NCHUNG GABRIEL
                         </h1>
+                        <div className="mt-5 h-1.5 w-28 rounded-full bg-gradient-to-r from-primary via-secondary to-accent bg-[length:200%_100%] animate-[gradient-x_6s_ease-in-out_infinite]" aria-hidden="true" />
                         <div className="mt-4 text-2xl font-medium text-muted-foreground sm:text-3xl">
                             <TypingHeadline />
                         </div>
@@ -324,15 +324,20 @@ export function PortfolioSections() {
 
                     <motion.div initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.7 }} className="relative">
                         <div className="absolute inset-0 rounded-[2rem] bg-gradient-to-br from-primary/15 via-accent/10 to-secondary/15 blur-3xl" />
-                        <div className="relative overflow-hidden rounded-[2rem] border border-border/70 bg-card/80 p-3 shadow-[0_40px_120px_rgba(15,23,42,0.18)]">
-                            <Image src="/images/gabi1.png" alt="Portrait of Gabriel Nchung" width={900} height={1100} priority className="h-[560px] w-full rounded-[1.4rem] object-cover object-center" />
-                            <div className="pointer-events-none absolute inset-x-3 bottom-3 h-52 rounded-b-[1.4rem] bg-gradient-to-t from-black/40 via-black/10 to-transparent" />
-                            <div className="pointer-events-none absolute inset-3 rounded-[1.4rem] ring-1 ring-white/10" />
-                            <div className="pointer-events-none absolute bottom-7 left-7 text-white">
-                                <div className="text-sm font-semibold tracking-wide">{FULL_NAME}</div>
-                                <div className="text-xs uppercase tracking-[0.24em] text-white/80">Nchung Gabriel · Building globally</div>
+                        <motion.div animate={{ y: [0, -6, 0] }} transition={{ duration: 7, repeat: Infinity, ease: "easeInOut" }} className="relative">
+                            <div className="relative overflow-hidden rounded-[2rem] border border-border/60 bg-gradient-to-b from-card via-card to-background shadow-[0_40px_120px_rgba(15,23,42,0.20)]">
+                                <Image src="/images/hero-gabriel.jpg" alt="Portrait of Nchung Gabriel" width={800} height={1063} priority className="hero-fade-mask h-[560px] w-full object-cover object-[50%_12%]" />
+                                <div className="pointer-events-none absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 px-6 pb-6">
+                                    <div>
+                                        <div className="text-sm font-semibold tracking-wide text-foreground">{FULL_NAME}</div>
+                                        <div className="mt-0.5 text-[0.7rem] font-medium uppercase tracking-[0.24em] text-muted-foreground">Nchung Gabriel · Building globally</div>
+                                    </div>
+                                    <div className="hidden shrink-0 rounded-full border border-border/70 bg-background/80 px-3 py-1.5 text-xs font-semibold text-foreground backdrop-blur sm:block">
+                                        2027 → Entrepreneurship
+                                    </div>
+                                </div>
                             </div>
-                        </div>
+                        </motion.div>
                         <motion.div animate={{ y: [0, -8, 0], rotate: [0, -2, 0] }} transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }} className="absolute -left-4 top-8 rounded-2xl border border-border/70 bg-background/90 p-4 shadow-xl backdrop-blur">
                             <div className="text-xs uppercase tracking-[0.3em] text-muted-foreground">Focus</div>
                             <div className="mt-2 text-sm font-semibold text-foreground">Scalable Systems</div>
@@ -349,13 +354,13 @@ export function PortfolioSections() {
                 <div className="grid gap-6 lg:grid-cols-[1.05fr_0.95fr]">
                     <motion.div initial={{ opacity: 0, y: 18 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.2 }} transition={{ duration: 0.45 }} className="rounded-[2rem] border border-border/70 bg-gradient-to-br from-primary/10 via-background/80 to-accent/10 p-8 shadow-[0_20px_60px_rgba(37,99,235,0.08)]">
                         <p className="text-lg leading-8 text-muted-foreground">
-                            I’m a Full Stack Software Engineer passionate about building scalable applications, intelligent automations, and business solutions. I combine software engineering with business strategy to help startups and organizations build impactful digital products.
+                            I’m <span className="font-medium text-foreground">{FULL_NAME}</span> — most people know me as <span className="font-medium text-foreground">Nchung Gabriel</span>. I started programming in <span className="font-medium text-foreground">2023</span> with HTML, CSS, and PHP, building small projects like todo list apps and mini websites while studying along the way. That habit — <span className="font-medium text-foreground">learn by building</span> — still drives everything I ship.
                         </p>
                         <p className="mt-4 text-lg leading-8 text-muted-foreground">
-                            My work spans full stack development, backend engineering, frontend design, workflow automation using n8n, startup consulting, and future-focused Web3 development.
+                            Today I build full-stack web products, backend systems, and automations that solve real business problems: SignedChange turns verbal deal changes into signed records; North Loop Coffee is a complete ordering system; Bayangi AI preserves the Kenyang language digitally; and Qwen Studio runs a 27B AI model on free Kaggle GPUs.
                         </p>
-                        <p className="mt-4 text-sm text-muted-foreground">
-                            Full name: <span className="font-medium text-foreground">{FULL_NAME}</span> — public brand: Nchung Gabriel.
+                        <p className="mt-4 text-lg leading-8 text-muted-foreground">
+                            My next chapter is <span className="font-medium text-foreground">2027</span>: entrepreneurship — selling digital products online — and developing a focused <span className="font-medium text-foreground">crypto, finance, or trading</span> project, working alongside specialists in each niche.
                         </p>
                     </motion.div>
                     <motion.div initial={{ opacity: 0, y: 18 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.2 }} transition={{ duration: 0.45, delay: 0.08 }} className="grid gap-4 sm:grid-cols-2">
@@ -582,6 +587,26 @@ export function PortfolioSections() {
                         </div>
                     ))}
                 </div>
+            </SectionShell>
+
+            <SectionShell id="goals" eyebrow="2027 Vision" title="Next chapter: entrepreneurship, online sales, and a crypto/finance product." description="Where I'm heading in 2027 — building products to sell online, developing in crypto, finance, or trading, and collaborating with specialists in each niche.">
+                <div className="grid gap-6 md:grid-cols-3">
+                    {[
+                        { icon: Rocket, title: "Build & sell online", text: "Move into entrepreneurship: launch digital products and services that sell online — starting from proven builds like SignedChange — and turn engineering into income.", tag: "Entrepreneurship" },
+                        { icon: TrendingUp, title: "Crypto, finance & trading project", text: "Develop a focused project in crypto, finance, or trading — researched and validated first, then built properly with strong backend systems behind it.", tag: "Crypto · Finance · Trading" },
+                        { icon: Users, title: "Build with specialists", text: "Partner with experts in each niche — finance, trading, and business — bringing engineering and automation strength to products we design and ship together.", tag: "Collaboration" },
+                    ].map((goal, index) => (
+                        <motion.div key={goal.title} initial={{ opacity: 0, y: 18 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.2 }} transition={{ duration: 0.4, delay: index * 0.06 }} className="rounded-[1.8rem] border border-border/70 bg-gradient-to-br from-background/80 to-card/70 p-7 shadow-[0_20px_60px_rgba(15,23,42,0.06)] transition hover:-translate-y-1 hover:shadow-[0_24px_80px_rgba(37,99,235,0.12)]">
+                            <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-primary to-accent text-white"><goal.icon className="h-5 w-5" /></div>
+                            <h3 className="mt-5 text-xl font-semibold text-foreground">{goal.title}</h3>
+                            <p className="mt-3 text-sm leading-7 text-muted-foreground">{goal.text}</p>
+                            <span className="mt-5 inline-block rounded-full bg-primary/10 px-3 py-1 text-xs font-semibold text-primary">{goal.tag}</span>
+                        </motion.div>
+                    ))}
+                </div>
+                <p className="mt-6 text-center text-sm text-muted-foreground">
+                    Have a niche, a product idea, or a project that fits? <a href="#contact" className="font-medium text-primary hover:underline">Let&rsquo;s talk about building it together →</a>
+                </p>
             </SectionShell>
 
             <SectionShell id="testimonials" eyebrow="Testimonials" title="A reputation built on trust, quality, and thoughtful execution." description="The work speaks through the kind of relationships it creates.">

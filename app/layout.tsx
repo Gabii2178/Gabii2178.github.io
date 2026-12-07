@@ -41,14 +41,14 @@ export const metadata: Metadata = {
     type: "website",
     url: "https://gabii2178.github.io",
     siteName: "Nchung Gabriel",
-    images: [{ url: "/images/gabi1.png", width: 1200, height: 1600, alt: "Nchung Gabriel" }],
+    images: [{ url: "/images/og.png", width: 1200, height: 630, alt: "Nchung Gabriel — Full Stack Software Engineer" }],
   },
   twitter: {
     card: "summary_large_image",
     title: "Nchung Gabriel | Backend Engineer, Automation Engineer & Business Strategist",
     description:
       "Building scalable software, intelligent automations, and business solutions that create real impact.",
-    images: ["/images/gabi1.png"],
+    images: ["/images/og.png"],
     site: "@gabii2178",
     creator: "@gabii2178",
   },

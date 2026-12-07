@@ -136,4 +136,30 @@
       transform: translateX(-50%);
     }
   }
+
+  /* Animated gradient text (hero headline accents) */
+  .text-gradient-animated {
+    background-image: linear-gradient(90deg, var(--primary), var(--secondary), var(--accent), var(--primary));
+    background-size: 220% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: gradient-x 7s ease-in-out infinite;
+  }
+
+  @keyframes gradient-x {
+    0%,
+    100% {
+      background-position: 0% 50%;
+    }
+    50% {
+      background-position: 100% 50%;
+    }
+  }
+
+  /* Seamless hero image blend: fade the photo's bottom edge into the page */
+  .hero-fade-mask {
+    -webkit-mask-image: linear-gradient(to bottom, black 72%, transparent 98%);
+    mask-image: linear-gradient(to bottom, black 72%, transparent 98%);
+  }
 }

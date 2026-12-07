@@ -143,7 +143,7 @@ export const DEFAULT_PROJECTS: Project[] = [
     title: "Business Strategy, Plans & MVP Consulting",
     category: "Business Strategies & Plans",
     description:
-      "Business plans, pitch decks, startup consulting, business models, market research, product validation, and MVP planning — strategy work that turns engineering capability into fundable, focused products.",
+      "Business plans, pitch decks, startup consulting, business models, market research, product validation, and MVP planning — strategy work that turns engineering capability into fundable, focused products. From 2027: hands-on entrepreneurship, building products to sell online and collaborating with niche specialists.",
     stack: ["Business Plans", "Pitch Decks", "MVP Planning", "Market Research"],
     image: null,
     github: "",
@@ -157,7 +157,7 @@ export const DEFAULT_PROJECTS: Project[] = [
     title: "Solana Developer Journey",
     category: "Blockchain & Trading",
     description:
-      "Currently learning the Solana ecosystem — Rust, Anchor, SPL tokens, wallet integration, and smart contracts — building toward Web3 products and on-chain experiences.",
+      "Currently learning the Solana ecosystem — Rust, Anchor, SPL tokens, wallet integration, and smart contracts. In 2027 I'm developing a focused crypto/finance/trading project and looking to collaborate with specialists in the space.",
     stack: ["Solana", "Rust", "Anchor", "SPL Tokens", "Wallet Integration"],
     image: null,
     github: "",
