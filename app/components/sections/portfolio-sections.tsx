@@ -54,10 +54,10 @@ const services = [
 
 const timeline = [
     { title: "Started Programming", period: "2023", description: "Began with HTML, CSS, and PHP basics. Built my first small projects — todo list apps and mini websites — learning by doing and studying along the way." },
-    { title: "Backend & Full-Stack Foundations", period: "2024", description: "Software Development Intern at EschoSys Academy. JavaScript/TypeScript, Node.js, databases, and REST APIs — moved from static pages to real applications with data, authentication, and business logic." },
-    { title: "Full-Stack Products & Automation", period: "2025", description: "Software Development Intern at T-Tech Academy. React/Next.js frontends, n8n workflows, webhooks, and AI integrations — turning ideas into complete, usable products." },
+    { title: "Backend & Full-Stack Foundations", period: "2024", description: "JavaScript/TypeScript, Node.js, databases, and REST APIs — moved from static pages to real applications with data, authentication, and business logic." },
+    { title: "Full-Stack Products & Automation", period: "2025", description: "React/Next.js frontends, n8n workflows, webhooks, and AI integrations — turning ideas into complete, usable products." },
     { title: "Products in Production", period: "2026", description: "SignedChange live for contractors, freelancers, and employers; North Loop Coffee ordering system; Qwen Studio AI dashboard on Kaggle GPUs; Bayangi AI language platform in progress — while deepening Solana/Rust skills." },
-    { title: "Goals: Entrepreneurship × Crypto & Finance", period: "2027 →", description: "Move toward entrepreneurship: sell digital products online, develop a focused project in crypto, finance, or trading, and collaborate with specialists in each niche." },
+    { title: "Goals: Entrepreneurship × Crypto & Finance", period: "2027 →", description: "The next chapter: entrepreneurship and a focused crypto/finance build, developed with specialists in finance, trading, and business." },
 ];
 
 const stats = [
@@ -236,7 +236,6 @@ export function PortfolioSections() {
         return list;
     }, [settings]);
 
-    const allTechs = useMemo(() => skillGroups.flatMap((g) => g.items), [skillGroups]);
     const featuredProject = projects.find((p) => p.featured) ?? projects[0];
     const visibleProjects = useMemo(
         () =>
@@ -348,7 +347,7 @@ export function PortfolioSections() {
             </section>
 
             <SectionShell id="about" tint="blue" eyebrow="About" title="A builder who unites engineering, strategy, and product intuition." description="I design systems that are both technically strong and commercially meaningful, helping ideas become dependable digital products.">
-                <div className="grid gap-6 lg:grid-cols-[1.05fr_0.95fr]">
+                <div className="mx-auto max-w-4xl">
                     <motion.div initial={{ opacity: 0, y: 18 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.2 }} transition={{ duration: 0.45 }} className="rounded-[2rem] border border-border/70 bg-gradient-to-br from-primary/10 via-background/80 to-accent/10 p-8 shadow-[0_20px_60px_rgba(37,99,235,0.08)]">
                         <p className="text-base leading-7 text-muted-foreground">
                             I am a Computer Engineering graduate specializing in Software Engineering, with a strong passion for technology, innovation, and problem-solving. My journey in technology is driven by curiosity and the desire to understand how things work, how systems are designed, and how technology can be used to solve real-world challenges.
@@ -366,24 +365,6 @@ export function PortfolioSections() {
                             📍 Based in <span className="font-medium text-foreground">Yaoundé, Cameroon</span> — remote-first, working with clients worldwide.
                         </p>
                         <p className="mt-5 border-t border-border/60 pt-4 text-sm italic leading-6 text-muted-foreground">&ldquo;Building ideas into reality through technology, creativity, and continuous innovation.&rdquo;</p>
-                    </motion.div>
-                    <motion.div initial={{ opacity: 0, y: 18 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.2 }} transition={{ duration: 0.45, delay: 0.08 }} className="grid gap-4 sm:grid-cols-2">
-                        {[
-                            { label: "Backend Engineering", icon: Database },
-                            { label: "Full Stack Development", icon: Code2 },
-                            { label: "Frontend Development", icon: Sparkles },
-                            { label: "Automation", icon: BrainCircuit },
-                            { label: "Business Strategy", icon: BriefcaseBusiness },
-                            { label: "Future Web3 Development", icon: Rocket },
-                        ].map((item) => {
-                            const Icon = item.icon;
-                            return (
-                                <div key={item.label} className="rounded-[1.6rem] border border-border/70 bg-card/70 p-6 shadow-sm">
-                                    <div className="flex h-10 w-10 items-center justify-center rounded-2xl bg-primary/10 text-primary"><Icon className="h-5 w-5" /></div>
-                                    <div className="mt-4 text-base font-semibold text-foreground">{item.label}</div>
-                                </div>
-                            );
-                        })}
                     </motion.div>
                 </div>
             </SectionShell>
@@ -537,19 +518,6 @@ export function PortfolioSections() {
                 )}
             </SectionShell>
 
-            <SectionShell id="technologies" tint="cyan" eyebrow="Technologies" title="A stack that supports fast iteration and long-term growth." description="I work across modern product infrastructure, from frontend systems to automation layers and emerging blockchain tooling.">
-                <div className="overflow-hidden rounded-[2rem] border border-border/70 bg-card/70 py-5 shadow-[0_20px_60px_rgba(15,23,42,0.06)]">
-                    <div className="marquee flex w-max gap-3 whitespace-nowrap">
-                        {[...allTechs, ...allTechs].map((item, index) => (
-                            <span key={`${item}-${index}`} className="inline-flex items-center gap-2 rounded-full border border-border/70 bg-background/80 px-4 py-2 text-sm font-medium text-foreground">
-                                {TECH_ICON_SLUGS[item] && <BrandIcon src={`/icons/tech/${TECH_ICON_SLUGS[item]}.svg`} className="h-4 w-4" />}
-                                {item}
-                            </span>
-                        ))}
-                    </div>
-                </div>
-            </SectionShell>
-
             <SectionShell id="experience" tint="violet" eyebrow="Experience Timeline" title="A path shaped by curiosity, craft, and strategic execution." description="Every phase of my growth has strengthened how I build products and solve problems.">
                 <div className="relative mt-8 space-y-6 before:absolute before:left-4 before:top-0 before:h-full before:w-px before:bg-gradient-to-b before:from-primary before:via-secondary before:to-accent sm:before:left-1/2">
                     {timeline.map((item, index) => (
@@ -581,7 +549,7 @@ export function PortfolioSections() {
                 </div>
             </SectionShell>
 
-            <SectionShell id="education" tint="cyan" eyebrow="Education" title="Trained in Computer Engineering, specialized in Software Engineering." description="Academic foundation behind the building — programming, software development, databases, and practical approaches to designing reliable digital solutions.">
+            <SectionShell id="education" tint="cyan" eyebrow="Education" title="Trained in Computer Engineering, specialized in Software Engineering." description="Academic foundation behind the building — the training that shaped how I design and develop reliable software.">
                 <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
                     <motion.div initial={{ opacity: 0, y: 18 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.2 }} transition={{ duration: 0.4 }} className="rounded-[1.8rem] border border-border/70 bg-card/70 p-7 shadow-[0_20px_60px_rgba(15,23,42,0.06)]">
                         <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-primary to-accent text-white"><GraduationCap className="h-5 w-5" /></div>
@@ -659,12 +627,12 @@ export function PortfolioSections() {
                 </div>
             </SectionShell>
 
-            <SectionShell id="goals" tint="cyan" eyebrow="2027 Vision" title="Next chapter: entrepreneurship, online sales, and a crypto/finance product." description="Where I'm heading in 2027 — building products to sell online, developing in crypto, finance, or trading, and collaborating with specialists in each niche.">
+            <SectionShell id="goals" tint="cyan" eyebrow="2027 Vision" title="Next chapter: entrepreneurship, online sales, and a crypto/finance product." description="Where I'm heading in 2027 — building products to sell online, developing in crypto, finance, or trading, and collaborating with specialists in finance, trading, and business.">
                 <div className="grid gap-6 md:grid-cols-3">
                     {[
                         { icon: Rocket, title: "Build & sell online", text: "Move into entrepreneurship: launch digital products and services that sell online — starting from proven builds like SignedChange — and turn engineering into income.", tag: "Entrepreneurship" },
                         { icon: TrendingUp, title: "Crypto, finance & trading project", text: "Develop a focused project in crypto, finance, or trading — researched and validated first, then built properly with strong backend systems behind it.", tag: "Crypto · Finance · Trading" },
-                        { icon: Users, title: "Build with specialists", text: "Partner with experts in each niche — finance, trading, and business — bringing engineering and automation strength to products we design and ship together.", tag: "Collaboration" },
+                        { icon: Users, title: "Build with specialists", text: "Partner with experts in finance, trading, and business — bringing engineering and automation strength to products we design and ship together.", tag: "Collaboration" },
                     ].map((goal, index) => (
                         <motion.div key={goal.title} initial={{ opacity: 0, y: 18 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.2 }} transition={{ duration: 0.4, delay: index * 0.06 }} className="rounded-[1.8rem] border border-border/70 bg-gradient-to-br from-background/80 to-card/70 p-7 shadow-[0_20px_60px_rgba(15,23,42,0.06)] transition hover:-translate-y-1 hover:shadow-[0_24px_80px_rgba(37,99,235,0.12)]">
                             <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-primary to-accent text-white"><goal.icon className="h-5 w-5" /></div>
