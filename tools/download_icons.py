@@ -14,7 +14,7 @@ TECH = [
     "nodedotjs", "express", "flask", "mysql", "postgresql", "sqlite",
     "tailwindcss", "git", "docker", "linux", "solana", "rust", "html5",
     "css", "n8n", "supabase", "stripe", "vercel", "ollama", "prisma",
-    "paypal", "cloudflare",
+    "paypal", "cloudflare", "playwright",
 ]
 
 session = requests.Session()

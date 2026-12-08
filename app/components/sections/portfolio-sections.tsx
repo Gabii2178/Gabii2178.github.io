@@ -3,6 +3,7 @@
 import { AnimatePresence, motion } from "framer-motion";
 import {
     ArrowRight,
+    Award,
     BookOpen,
     BrainCircuit,
     BriefcaseBusiness,
@@ -364,6 +365,18 @@ export function PortfolioSections() {
                         <p className="mt-4 text-sm text-muted-foreground">
                             📍 Based in <span className="font-medium text-foreground">Yaoundé, Cameroon</span> — remote-first, working with clients worldwide.
                         </p>
+                        <div className="mt-5 border-t border-border/60 pt-4">
+                            <div className="text-xs font-bold uppercase tracking-[0.22em] text-primary">Areas of interest</div>
+                            <div className="mt-3 flex flex-wrap gap-2">
+                                {["Software Engineering & System Architecture", "Artificial Intelligence & Machine Learning", "FinTech", "Blockchain & Emerging Technologies", "Workflow Automation", "Entrepreneurship & Technology Innovation", "Digital Product Development"].map((interest) => (
+                                    <span key={interest} className="inline-flex items-center rounded-full border border-primary/25 bg-primary/10 px-3 py-1.5 text-xs font-medium text-foreground">{interest}</span>
+                                ))}
+                            </div>
+                            <div className="mt-4 text-xs font-bold uppercase tracking-[0.22em] text-primary">Career interests</div>
+                            <p className="mt-2 text-sm leading-6 text-muted-foreground">Backend software engineering · Full-stack development · AI &amp; automation engineering · Software architecture · Technology entrepreneurship</p>
+                            <p className="mt-3 text-sm text-muted-foreground">Languages: <span className="font-medium text-foreground">English — Fluent</span> · <span className="font-medium text-foreground">French — Fluent</span></p>
+                            <p className="mt-4 text-sm italic leading-6 text-muted-foreground">&ldquo;Building ideas into reality through technology, creativity, and continuous innovation.&rdquo;</p>
+                        </div>
                     </motion.div>
                     <motion.div initial={{ opacity: 0, y: 18 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.2 }} transition={{ duration: 0.45, delay: 0.08 }} className="grid gap-4 sm:grid-cols-2">
                         {[
@@ -559,10 +572,28 @@ export function PortfolioSections() {
                         </motion.div>
                     ))}
                 </div>
+                <div className="mt-14">
+                    <h3 className="text-2xl font-semibold text-foreground">Professional Experience</h3>
+                    <p className="mt-2 text-sm text-muted-foreground">Internships and independent product work behind the timeline.</p>
+                    <div className="mt-6 grid gap-6 md:grid-cols-3">
+                        {[
+                            { icon: BriefcaseBusiness, role: "Software Development Intern", org: "EschoSys Academy", period: "2024", text: "Participated in a practical technology learning environment, gaining exposure to software development concepts and strengthening my understanding of programming and technical problem-solving." },
+                            { icon: BriefcaseBusiness, role: "Software Development Intern", org: "T-Tech Academy", period: "2025", text: "Further developed my technical knowledge through practical learning and exposure to software engineering concepts, programming technologies, and the development process." },
+                            { icon: Rocket, role: "Independent Software Development & Technology Projects", org: "Personal projects", period: "Ongoing", text: "Independently research, design, and develop software solutions across web development, artificial intelligence, database systems, and workflow automation — evaluating technical approaches, integrating APIs, and turning ideas into functional prototypes and digital products." },
+                        ].map((exp, index) => (
+                            <motion.div key={exp.role + exp.org} initial={{ opacity: 0, y: 18 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.2 }} transition={{ duration: 0.4, delay: index * 0.06 }} className="rounded-[1.6rem] border border-border/70 bg-card/70 p-6 shadow-sm">
+                                <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-gradient-to-br from-primary to-accent text-white"><exp.icon className="h-5 w-5" /></div>
+                                <h4 className="mt-4 text-lg font-semibold text-foreground">{exp.role}</h4>
+                                <p className="mt-1 text-sm font-medium text-primary">{exp.org} · {exp.period}</p>
+                                <p className="mt-3 text-sm leading-7 text-muted-foreground">{exp.text}</p>
+                            </motion.div>
+                        ))}
+                    </div>
+                </div>
             </SectionShell>
 
             <SectionShell id="education" tint="cyan" eyebrow="Education" title="Trained in Computer Engineering, specialized in Software Engineering." description="Academic foundation behind the building — programming, software development, databases, and practical approaches to designing reliable digital solutions.">
-                <div className="grid gap-6 md:grid-cols-2">
+                <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
                     <motion.div initial={{ opacity: 0, y: 18 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.2 }} transition={{ duration: 0.4 }} className="rounded-[1.8rem] border border-border/70 bg-card/70 p-7 shadow-[0_20px_60px_rgba(15,23,42,0.06)]">
                         <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-primary to-accent text-white"><GraduationCap className="h-5 w-5" /></div>
                         <h3 className="mt-5 text-xl font-semibold text-foreground">Higher National Diploma (HND)</h3>
@@ -576,6 +607,12 @@ export function PortfolioSections() {
                         <p className="mt-1 text-sm font-medium text-primary">Advanced Level &amp; Ordinary Level</p>
                         <p className="mt-1 text-sm text-muted-foreground">Cameroon</p>
                         <p className="mt-3 text-sm leading-7 text-muted-foreground">Completed secondary education, building the academic foundation for further studies in computer engineering and software development.</p>
+                    </motion.div>
+                    <motion.div initial={{ opacity: 0, y: 18 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.2 }} transition={{ duration: 0.4, delay: 0.16 }} className="rounded-[1.8rem] border border-dashed border-primary/30 bg-primary/5 p-7 shadow-sm">
+                        <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-accent to-secondary text-white"><Award className="h-5 w-5" /></div>
+                        <h3 className="mt-5 text-xl font-semibold text-foreground">Certifications — In Progress</h3>
+                        <p className="mt-1 text-sm font-medium text-primary">Added only after completion &amp; verification</p>
+                        <p className="mt-3 text-sm leading-7 text-muted-foreground">No certification is currently claimed. Planned learning: software engineering &amp; architecture, backend and full-stack development, AI and machine learning, database management, API development, and workflow automation.</p>
                     </motion.div>
                 </div>
             </SectionShell>
@@ -663,7 +700,7 @@ export function PortfolioSections() {
                 </div>
             </SectionShell>
 
-            <SectionShell id="contact" tint="cyan" eyebrow="Contact" title="Let’s build something valuable and lasting together." description="I’m open to freelance work, product partnerships, consulting, and select startup conversations.">
+            <SectionShell id="contact" tint="cyan" eyebrow="Contact" title="Let’s build something valuable and lasting together." description="I am always interested in connecting with people who share a passion for technology, innovation, and problem-solving — whether it's a software opportunity, an interesting project, a technical collaboration, or an innovative idea worth exploring. Have an idea? Let's bring it to life.">
                 <div className="grid gap-8 lg:grid-cols-[0.95fr_1.05fr]">
                     <motion.div initial={{ opacity: 0, y: 18 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.2 }} transition={{ duration: 0.35 }} className="rounded-[2rem] border border-border/70 bg-gradient-to-br from-background/90 to-primary/5 p-8 shadow-[0_20px_60px_rgba(15,23,42,0.06)]">
                         <h3 className="text-2xl font-semibold text-foreground">Reach out</h3>

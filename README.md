@@ -73,4 +73,4 @@ SignedChange v2 documentation page: `/projects/signedchange-v2/`
 
 ## Contact
 
-hello@nchunggabriel.com · https://github.com/Gabii2178 · https://x.com/gabii2178
+hello@nchunggabriel.com · https://github.com/Gabii2178 · https://x.com/gabrielnch47727

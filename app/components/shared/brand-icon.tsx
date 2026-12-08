@@ -29,6 +29,7 @@ export const TECH_ICON_SLUGS: Record<string, string> = {
   "Tailwind CSS": "tailwindcss",
   "Node.js": "nodedotjs",
   Express: "express",
+  "Express.js": "express",
   Flask: "flask",
   MySQL: "mysql",
   PostgreSQL: "postgresql",
@@ -48,4 +49,5 @@ export const TECH_ICON_SLUGS: Record<string, string> = {
   Prisma: "prisma",
   PayPal: "paypal",
   "Cloudflare Workers": "cloudflare",
+  Playwright: "playwright",
 };

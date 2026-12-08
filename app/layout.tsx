@@ -49,8 +49,8 @@ export const metadata: Metadata = {
     description:
       "Building scalable software, intelligent automations, and business solutions that create real impact.",
     images: ["/images/og.png"],
-    site: "@gabii2178",
-    creator: "@gabii2178",
+    site: "@GabrielNch47727",
+    creator: "@GabrielNch47727",
   },
   icons: {
     icon: [{ url: "/favicon.svg", type: "image/svg+xml" }],
@@ -86,7 +86,7 @@ export default function RootLayout({
               telephone: "+237683897572",
               jobTitle: "Backend Specialist & Full Stack Engineer, Automation Engineer & Business Strategist",
               image: "https://gabii2178.github.io/images/gabi1.png",
-              sameAs: ["https://github.com/Gabii2178", "https://x.com/gabii2178"],
+              sameAs: ["https://github.com/Gabii2178", "https://x.com/gabrielnch47727"],
               knowsAbout: [
                 "Backend Engineering",
                 "Automation Engineering",

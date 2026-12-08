@@ -44,7 +44,7 @@ export const DEFAULT_SETTINGS: SiteSettings = {
   phoneTel: "+237683897572",
   socials: {
     github: "https://github.com/Gabii2178",
-    x: "https://x.com/gabii2178",
+    x: "https://x.com/gabrielnch47727",
     linkedin: "https://www.linkedin.com/in/enow-obi-nchung-egbe-gabriel-08819a335",
     facebook: "",
     instagram: "",
@@ -129,8 +129,8 @@ export const DEFAULT_PROJECTS: Project[] = [
     title: "WatchDog Dashboard",
     category: "Web Development",
     description:
-      "A monitoring dashboard frontend for tracking system health and events — part of the WatchDog project pair (backend + dashboard).",
-    stack: ["TypeScript", "Dashboard UI"],
+      "A web monitoring project designed to automate website monitoring and collect evidence of changes or issues — exploring browser automation, scheduled tasks, monitoring systems, and backend processing.",
+    stack: ["React", "Node.js", "Express.js", "Playwright", "SQLite"],
     image: "/images/projects/watchdog-dashboard.jpg",
     github: "https://github.com/Gabii2178/watchdog-dashboard",
     demo: "https://github.com/Gabii2178/watchdog-dashboard",
@@ -166,13 +166,41 @@ export const DEFAULT_PROJECTS: Project[] = [
     featured: false,
     sortOrder: 7,
   },
+  {
+    id: "e-commerce-web-app",
+    title: "E-commerce Web Application",
+    category: "Web Development",
+    description:
+      "A web development project exploring online commerce functionality, database management, and interactive web applications — built with PHP, MySQL, JavaScript, HTML, and CSS.",
+    stack: ["PHP", "MySQL", "JavaScript", "HTML", "CSS"],
+    image: null,
+    github: "",
+    demo: "#contact",
+    demoLabel: "Available on request",
+    featured: false,
+    sortOrder: 8,
+  },
+  {
+    id: "pinterest-automation",
+    title: "Pinterest Automation",
+    category: "Automation",
+    description:
+      "An automation project exploring how repetitive Pinterest-related activities can be streamlined through automated workflows and integrations — process optimization, API integration, and workflow automation with Python and n8n.",
+    stack: ["Python", "APIs", "n8n", "Workflow Automation"],
+    image: null,
+    github: "",
+    demo: "#contact",
+    demoLabel: "Available on request",
+    featured: false,
+    sortOrder: 9,
+  },
 ];
 
 export const DEFAULT_SKILLS: SkillGroup[] = [
-  { id: "backend", title: "Backend & Data", items: ["PHP", "Node.js", "Express", "Flask", "REST APIs", "Authentication", "Database Design"], sortOrder: -1 },
+  { id: "backend", title: "Backend & Data", items: ["PHP", "Node.js", "Express", "Flask", "REST APIs", "Authentication", "Database Design", "Playwright", "Cloudflare Workers", "API Testing"], sortOrder: -1 },
   { id: "lang", title: "Programming Languages", items: ["PHP", "JavaScript", "TypeScript", "Python", "SQL"], sortOrder: 0 },
   { id: "frontend", title: "Frontend", items: ["React", "Next.js", "HTML", "CSS", "Tailwind CSS"], sortOrder: 1 },
-  { id: "automation", title: "Automation", items: ["n8n", "AI Agents", "API Integration", "Webhooks", "CRM Automation", "Workflow Automation"], sortOrder: 3 },
+  { id: "automation", title: "Automation", items: ["n8n", "AI Agents", "API Integration", "Webhooks", "CRM Automation", "Workflow Automation", "Browser Automation", "Process Optimization"], sortOrder: 3 },
   { id: "business", title: "Business", items: ["Business Plans", "Pitch Decks", "Startup Consulting", "Business Models", "Market Research", "Product Validation", "MVP Planning"], sortOrder: 4 },
   { id: "blockchain", title: "Blockchain (Currently Learning)", items: ["Solana", "Rust", "Anchor", "SPL Tokens", "Wallet Integration", "Smart Contracts"], sortOrder: 5 },
 ];
