@@ -349,14 +349,17 @@ export function PortfolioSections() {
             <SectionShell id="about" tint="blue" eyebrow="About" title="A builder who unites engineering, strategy, and product intuition." description="I design systems that are both technically strong and commercially meaningful, helping ideas become dependable digital products.">
                 <div className="grid gap-6 lg:grid-cols-[1.05fr_0.95fr]">
                     <motion.div initial={{ opacity: 0, y: 18 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.2 }} transition={{ duration: 0.45 }} className="rounded-[2rem] border border-border/70 bg-gradient-to-br from-primary/10 via-background/80 to-accent/10 p-8 shadow-[0_20px_60px_rgba(37,99,235,0.08)]">
-                        <p className="text-lg leading-8 text-muted-foreground">
-                            I’m <span className="font-medium text-foreground">{FULL_NAME}</span> — most people know me as <span className="font-medium text-foreground">Nchung Gabriel</span>. I started programming in <span className="font-medium text-foreground">2023</span> with HTML, CSS, and PHP, building small projects like todo list apps and mini websites while studying along the way. That habit — <span className="font-medium text-foreground">learn by building</span> — still drives everything I ship.
+                        <p className="text-base leading-7 text-muted-foreground">
+                            I am a Computer Engineering graduate specializing in Software Engineering, with a strong passion for technology, innovation, and problem-solving. My journey in technology is driven by curiosity and the desire to understand how things work, how systems are designed, and how technology can be used to solve real-world challenges.
                         </p>
-                        <p className="mt-4 text-lg leading-8 text-muted-foreground">
-                            Today I build full-stack web products, backend systems, and automations that solve real business problems: SignedChange turns verbal deal changes into signed records; North Loop Coffee is a complete ordering system; Bayangi AI preserves the Kenyang language digitally; and Qwen Studio runs a 27B AI model on free Kaggle GPUs. My core specialty is <span className="font-medium text-foreground">backend engineering</span> — APIs, data models, authentication, and the automation systems other products depend on.
+                        <p className="mt-4 text-base leading-7 text-muted-foreground">
+                            My technical interests span software development, backend engineering, database management, web technologies, artificial intelligence, and workflow automation. I enjoy working across different areas of technology, connecting systems through APIs, considering practical architectures, and exploring new approaches to building efficient digital solutions.
                         </p>
-                        <p className="mt-4 text-lg leading-8 text-muted-foreground">
-                            My next chapter is <span className="font-medium text-foreground">2027</span>: entrepreneurship — selling digital products online — and developing a focused <span className="font-medium text-foreground">crypto, finance, or trading</span> project, working alongside specialists in each niche.
+                        <p className="mt-4 text-base leading-7 text-muted-foreground">
+                            Beyond technical development, I have an entrepreneurial mindset. I believe technology should go beyond functionality: it should create value, improve processes, and address meaningful problems. Through personal projects and practical learning experiences, I continue to strengthen my engineering skills, explore emerging technologies, and turn ideas into working products.
+                        </p>
+                        <p className="mt-4 text-base leading-7 text-muted-foreground">
+                            My long-term ambition is to grow into a highly skilled software engineer and technology entrepreneur, contributing to impactful projects and developing solutions that make a difference. I believe innovation begins with curiosity, grows through learning, and becomes reality through execution.
                         </p>
                         <p className="mt-4 text-sm text-muted-foreground">
                             📍 Based in <span className="font-medium text-foreground">Yaoundé, Cameroon</span> — remote-first, working with clients worldwide.
@@ -364,8 +367,8 @@ export function PortfolioSections() {
                     </motion.div>
                     <motion.div initial={{ opacity: 0, y: 18 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.2 }} transition={{ duration: 0.45, delay: 0.08 }} className="grid gap-4 sm:grid-cols-2">
                         {[
-                            { label: "Full Stack Development", icon: Code2 },
                             { label: "Backend Engineering", icon: Database },
+                            { label: "Full Stack Development", icon: Code2 },
                             { label: "Frontend Development", icon: Sparkles },
                             { label: "Automation", icon: BrainCircuit },
                             { label: "Business Strategy", icon: BriefcaseBusiness },
