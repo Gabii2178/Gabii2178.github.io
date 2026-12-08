@@ -11,9 +11,9 @@ const links = [
     { href: "#home", label: "Home" },
     { href: "#about", label: "About" },
     { href: "#skills", label: "Skills" },
-    { href: "#education", label: "Education" },
-    { href: "#experience", label: "Experience" },
     { href: "#projects", label: "Projects" },
+    { href: "#experience", label: "Experience" },
+    { href: "#education", label: "Education" },
     { href: "#goals", label: "2027 Goals" },
     { href: "#contact", label: "Contact" },
 ];

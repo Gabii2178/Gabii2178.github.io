@@ -365,18 +365,7 @@ export function PortfolioSections() {
                         <p className="mt-4 text-sm text-muted-foreground">
                             📍 Based in <span className="font-medium text-foreground">Yaoundé, Cameroon</span> — remote-first, working with clients worldwide.
                         </p>
-                        <div className="mt-5 border-t border-border/60 pt-4">
-                            <div className="text-xs font-bold uppercase tracking-[0.22em] text-primary">Areas of interest</div>
-                            <div className="mt-3 flex flex-wrap gap-2">
-                                {["Software Engineering & System Architecture", "Artificial Intelligence & Machine Learning", "FinTech", "Blockchain & Emerging Technologies", "Workflow Automation", "Entrepreneurship & Technology Innovation", "Digital Product Development"].map((interest) => (
-                                    <span key={interest} className="inline-flex items-center rounded-full border border-primary/25 bg-primary/10 px-3 py-1.5 text-xs font-medium text-foreground">{interest}</span>
-                                ))}
-                            </div>
-                            <div className="mt-4 text-xs font-bold uppercase tracking-[0.22em] text-primary">Career interests</div>
-                            <p className="mt-2 text-sm leading-6 text-muted-foreground">Backend software engineering · Full-stack development · AI &amp; automation engineering · Software architecture · Technology entrepreneurship</p>
-                            <p className="mt-3 text-sm text-muted-foreground">Languages: <span className="font-medium text-foreground">English — Fluent</span> · <span className="font-medium text-foreground">French — Fluent</span></p>
-                            <p className="mt-4 text-sm italic leading-6 text-muted-foreground">&ldquo;Building ideas into reality through technology, creativity, and continuous innovation.&rdquo;</p>
-                        </div>
+                        <p className="mt-5 border-t border-border/60 pt-4 text-sm italic leading-6 text-muted-foreground">&ldquo;Building ideas into reality through technology, creativity, and continuous innovation.&rdquo;</p>
                     </motion.div>
                     <motion.div initial={{ opacity: 0, y: 18 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.2 }} transition={{ duration: 0.45, delay: 0.08 }} className="grid gap-4 sm:grid-cols-2">
                         {[
@@ -574,12 +563,12 @@ export function PortfolioSections() {
                 </div>
                 <div className="mt-14">
                     <h3 className="text-2xl font-semibold text-foreground">Professional Experience</h3>
-                    <p className="mt-2 text-sm text-muted-foreground">Internships and independent product work behind the timeline.</p>
+                    <p className="mt-2 text-sm text-muted-foreground">Internships and independent product work behind the timeline — in chronological order.</p>
                     <div className="mt-6 grid gap-6 md:grid-cols-3">
                         {[
                             { icon: BriefcaseBusiness, role: "Software Development Intern", org: "EschoSys Academy", period: "2024", text: "Participated in a practical technology learning environment, gaining exposure to software development concepts and strengthening my understanding of programming and technical problem-solving." },
                             { icon: BriefcaseBusiness, role: "Software Development Intern", org: "T-Tech Academy", period: "2025", text: "Further developed my technical knowledge through practical learning and exposure to software engineering concepts, programming technologies, and the development process." },
-                            { icon: Rocket, role: "Independent Software Development & Technology Projects", org: "Personal projects", period: "Ongoing", text: "Independently research, design, and develop software solutions across web development, artificial intelligence, database systems, and workflow automation — evaluating technical approaches, integrating APIs, and turning ideas into functional prototypes and digital products." },
+                            { icon: Rocket, role: "Independent Software Development & Technology Projects", org: "Personal projects", period: "Ongoing", text: "Independently research, design, and develop software solutions across web development, artificial intelligence, database systems, and workflow automation. Work includes evaluating technical approaches, exploring tools and architectures, integrating APIs, and turning ideas into functional prototypes and digital products." },
                         ].map((exp, index) => (
                             <motion.div key={exp.role + exp.org} initial={{ opacity: 0, y: 18 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.2 }} transition={{ duration: 0.4, delay: index * 0.06 }} className="rounded-[1.6rem] border border-border/70 bg-card/70 p-6 shadow-sm">
                                 <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-gradient-to-br from-primary to-accent text-white"><exp.icon className="h-5 w-5" /></div>
@@ -628,6 +617,27 @@ export function PortfolioSections() {
                         </div>
                     ))}
                 </div>
+                <div className="mt-6 rounded-[1.6rem] border border-border/70 bg-card/70 p-6 shadow-sm sm:p-8">
+                    <div className="text-xs font-bold uppercase tracking-[0.22em] text-primary">Additional Information</div>
+                    <div className="mt-5 grid gap-6 lg:grid-cols-2">
+                        <div>
+                            <div className="text-sm font-semibold text-foreground">Languages</div>
+                            <p className="mt-2 text-sm leading-6 text-muted-foreground">English – Fluent • French – Fluent</p>
+                            <div className="mt-5 text-sm font-semibold text-foreground">Career Interests</div>
+                            <p className="mt-2 text-sm leading-6 text-muted-foreground">Backend software engineering • Full-stack development • AI and automation engineering • Software architecture • Technology entrepreneurship</p>
+                        </div>
+                        <div>
+                            <div className="text-sm font-semibold text-foreground">Areas of Interest</div>
+                            <div className="mt-3 flex flex-wrap gap-2">
+                                {["Software Engineering & System Architecture", "Artificial Intelligence & Machine Learning", "FinTech", "Blockchain & Emerging Technologies", "Workflow Automation", "Entrepreneurship & Technology Innovation", "Digital Product Development"].map((interest) => (
+                                    <span key={interest} className="inline-flex items-center rounded-full border border-primary/25 bg-primary/10 px-3 py-1.5 text-xs font-medium text-foreground">{interest}</span>
+                                ))}
+                            </div>
+                            <div className="mt-5 text-sm font-semibold text-foreground">Professional Availability</div>
+                            <p className="mt-2 text-sm leading-6 text-muted-foreground">Open to internship opportunities, entry-level positions, collaborative projects, and opportunities to contribute to innovative technology solutions.</p>
+                        </div>
+                    </div>
+                </div>
             </SectionShell>
 
             <SectionShell id="stats" tint="cyan" eyebrow="Statistics" title="The combination of craft, depth, and ambition is reflected in the work." description="I’m driven by building meaningful products and solving problems that matter.">
@@ -638,7 +648,7 @@ export function PortfolioSections() {
                 </div>
             </SectionShell>
 
-            <SectionShell id="learning" tint="violet" eyebrow="Learning Journey" title="Continuously expanding into the next frontier of software and product innovation." description="My current learning focus is building deeper fluency in Solana, Rust, and modern Web3 development.">
+            <SectionShell id="learning" tint="violet" eyebrow="Learning Journey" title="Continuously expanding into the next frontier of software and product innovation." description="My current learning focus is building more software products as I gain more experience across different projects and dive deeper fluently in Solana, Rust, and modern Web3 development.">
                 <div className="grid gap-6 md:grid-cols-3">
                     {learning.map((item) => (
                         <div key={item.title} className="rounded-[1.8rem] border border-border/70 bg-gradient-to-br from-background/80 to-primary/5 p-7 shadow-sm">
