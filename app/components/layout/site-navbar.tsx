@@ -26,12 +26,17 @@ export function SiteNavbar() {
         const sectionIds = links.map((link) => link.href.replace("#", ""));
         const observer = new IntersectionObserver(
             (entries) => {
-                const visibleEntry = entries.filter((entry) => entry.isIntersecting).sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+                const visibleEntry = entries
+                    .filter((entry) => entry.isIntersecting)
+                    .sort((a, b) => b.boundingClientRect.top - a.boundingClientRect.top)[0];
                 if (visibleEntry) {
                     setActiveSection(visibleEntry.target.id);
                 }
             },
-            { threshold: [0.2, 0.5, 0.8] },
+            // Trigger when a section reaches the top band under the sticky header.
+            // Visibility-ratio thresholds miss very tall sections (e.g. Projects),
+            // whose visible fraction never reaches 20% of their full height.
+            { threshold: [0], rootMargin: "-80px 0px -55% 0px" },
         );
 
         sectionIds.forEach((id) => {
@@ -45,6 +50,7 @@ export function SiteNavbar() {
     const handleNavigate = (href: string) => {
         setMobileOpen(false);
         const id = href.replace("#", "");
+        setActiveSection(id);
         document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" });
     };
 
