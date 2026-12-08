@@ -11,8 +11,9 @@ const links = [
     { href: "#home", label: "Home" },
     { href: "#about", label: "About" },
     { href: "#skills", label: "Skills" },
-    { href: "#projects", label: "Projects" },
+    { href: "#education", label: "Education" },
     { href: "#experience", label: "Experience" },
+    { href: "#projects", label: "Projects" },
     { href: "#goals", label: "2027 Goals" },
     { href: "#contact", label: "Contact" },
 ];
@@ -53,15 +54,16 @@ export function SiteNavbar() {
                 <button
                     type="button"
                     onClick={() => handleNavigate("#home")}
-                    className="flex items-center gap-3 rounded-full border border-border/70 bg-background/70 px-3 py-2 text-sm font-semibold text-foreground shadow-sm"
+                    className="flex items-center gap-3 text-sm font-semibold text-foreground"
+                    aria-label="Nchung Gabriel — home"
                 >
-                    <span className="flex h-9 w-9 items-center justify-center rounded-full bg-foreground text-sm font-bold text-background">
-                        NG
+                    <span className="font-mono text-xl font-bold tracking-tight">
+                        <span className="text-primary">&lt;Gabriel</span>
+                        <span className="text-accent">/&gt;</span>
                     </span>
-                    <span className="hidden sm:inline">Nchung Gabriel</span>
                 </button>
 
-                <div className="hidden items-center gap-2 md:flex">
+                <div className="hidden items-center gap-1 md:flex">
                     {links.map((link) => {
                         const id = link.href.replace("#", "");
                         const isActive = activeSection === id;
@@ -70,9 +72,15 @@ export function SiteNavbar() {
                                 key={link.href}
                                 type="button"
                                 onClick={() => handleNavigate(link.href)}
-                                className={`rounded-full px-3 py-2 text-sm transition ${isActive ? "bg-foreground text-background" : "text-muted-foreground hover:bg-muted hover:text-foreground"}`}
+                                className={`relative px-2.5 py-2 text-sm font-medium transition ${isActive ? "text-primary" : "text-muted-foreground hover:text-foreground"}`}
                             >
                                 {link.label}
+                                {isActive && (
+                                    <motion.span
+                                        layoutId="nav-underline"
+                                        className="absolute inset-x-2.5 bottom-0.5 h-0.5 rounded-full bg-gradient-to-r from-primary to-accent"
+                                    />
+                                )}
                             </button>
                         );
                     })}

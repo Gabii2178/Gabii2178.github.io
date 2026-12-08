@@ -45,7 +45,7 @@ export const DEFAULT_SETTINGS: SiteSettings = {
   socials: {
     github: "https://github.com/Gabii2178",
     x: "https://x.com/gabii2178",
-    linkedin: "",
+    linkedin: "https://www.linkedin.com/in/enow-obi-nchung-egbe-gabriel-08819a335",
     facebook: "",
     instagram: "",
     tiktok: "",
@@ -60,7 +60,7 @@ export const DEFAULT_PROJECTS: Project[] = [
     category: "Web Development",
     description:
       "Next version of SignedChange — turn verbal agreement changes into signed, written records. Five-step creation flow, one-time signing links (sign or decline with a reason), optional photos, PDF download for both sides, and public verification by status + fingerprint. Templates for contractors, freelancers, employers, and agencies.",
-    stack: ["Web App", "E-signatures", "PDF Generation", "PayPal"],
+    stack: ["Web App", "E-signatures", "PDF Generation", "PayPal", "Cloudflare Workers"],
     image: "/images/projects/signedchange-v2-home.jpg",
     github: "https://github.com/Gabii2178/SignedChange",
     demo: "https://signedchange-v2-preview.signedchange.workers.dev/",
@@ -74,7 +74,7 @@ export const DEFAULT_PROJECTS: Project[] = [
     category: "Web Development",
     description:
       "Turns verbal deal changes — extra work, new hours, a new price — into signed PDF agreements on the spot, for employees, contractors, freelancers, and service businesses.",
-    stack: ["Web App", "E-signatures", "PDF Generation"],
+    stack: ["Web App", "E-signatures", "PDF Generation", "Cloudflare Workers"],
     image: "/images/projects/signedchange.jpg",
     github: "https://github.com/Gabii2178/SignedChange",
     demo: "https://signedchange.com/",

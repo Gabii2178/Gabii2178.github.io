@@ -3,6 +3,7 @@
 import { AnimatePresence, motion } from "framer-motion";
 import {
     ArrowRight,
+    BookOpen,
     BrainCircuit,
     BriefcaseBusiness,
     Camera,
@@ -11,6 +12,7 @@ import {
     Cpu,
     Database,
     Globe,
+    GraduationCap,
     Mail,
     MapPin,
     Phone,
@@ -51,8 +53,8 @@ const services = [
 
 const timeline = [
     { title: "Started Programming", period: "2023", description: "Began with HTML, CSS, and PHP basics. Built my first small projects — todo list apps and mini websites — learning by doing and studying along the way." },
-    { title: "Backend & Full-Stack Foundations", period: "2024", description: "JavaScript/TypeScript, Node.js, databases, and REST APIs. Moved from static pages to real applications with data, authentication, and business logic." },
-    { title: "Full-Stack Products & Automation", period: "2025", description: "React/Next.js frontends, n8n workflows, webhooks, and AI integrations. Started turning ideas into complete, usable products." },
+    { title: "Backend & Full-Stack Foundations", period: "2024", description: "Software Development Intern at EschoSys Academy. JavaScript/TypeScript, Node.js, databases, and REST APIs — moved from static pages to real applications with data, authentication, and business logic." },
+    { title: "Full-Stack Products & Automation", period: "2025", description: "Software Development Intern at T-Tech Academy. React/Next.js frontends, n8n workflows, webhooks, and AI integrations — turning ideas into complete, usable products." },
     { title: "Products in Production", period: "2026", description: "SignedChange live for contractors, freelancers, and employers; North Loop Coffee ordering system; Qwen Studio AI dashboard on Kaggle GPUs; Bayangi AI language platform in progress — while deepening Solana/Rust skills." },
     { title: "Goals: Entrepreneurship × Crypto & Finance", period: "2027 →", description: "Move toward entrepreneurship: sell digital products online, develop a focused project in crypto, finance, or trading, and collaborate with specialists in each niche." },
 ];
@@ -287,26 +289,21 @@ export function PortfolioSections() {
 
                 <div className="mx-auto grid max-w-7xl items-center gap-14 lg:grid-cols-[1.1fr_0.9fr]">
                     <motion.div initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }} className="max-w-3xl">
-                        <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-border/70 bg-background/70 px-4 py-2 text-sm font-medium text-muted-foreground shadow-sm">
-                            <Sparkles className="h-4 w-4 text-primary" />
-                            Available for select collaborations and product partnerships
+                        <div className="mb-5 text-xs font-bold uppercase tracking-[0.3em] text-primary">
+                            Backend Specialist · Automation Engineer
                         </div>
-                        <h1 className="text-4xl font-semibold tracking-tight text-foreground sm:text-5xl lg:text-6xl">
-                            NCHUNG GABRIEL
+                        <h1 className="text-5xl font-semibold tracking-tight text-foreground sm:text-6xl lg:text-7xl">
+                            Hello, I&rsquo;m <span className="text-gradient-animated">Nchung Gabriel</span>
                         </h1>
-                        <div className="mt-5 h-1.5 w-28 rounded-full bg-gradient-to-r from-primary via-secondary to-accent bg-[length:200%_100%] animate-[gradient-x_6s_ease-in-out_infinite]" aria-hidden="true" />
                         <div className="mt-4 text-2xl font-medium text-muted-foreground sm:text-3xl">
                             <TypingHeadline />
                         </div>
                         <p className="mt-6 max-w-2xl text-lg leading-8 text-muted-foreground sm:text-xl">
-                            Building scalable software, intelligent automations, and startup-ready digital products.
+                            Building ideas into reality. I build backend systems, APIs, and automations that transform ideas into practical, intelligent products — combining software engineering with business strategy to solve real-world problems and create measurable value.
                         </p>
                         <div className="mt-8 flex flex-wrap items-center gap-3">
-                            <a href="#contact" className="inline-flex items-center justify-center rounded-full bg-gradient-to-r from-primary via-secondary to-accent px-6 py-3 text-sm font-semibold text-white shadow-[0_12px_35px_rgba(37,99,235,0.25)] transition hover:scale-[1.01]">
-                                Hire Me <ArrowRight className="ml-2 h-4 w-4" />
-                            </a>
-                            <a href="#projects" className="inline-flex items-center justify-center rounded-full border border-border/70 bg-background/70 px-6 py-3 text-sm font-semibold text-foreground transition hover:border-primary/40 hover:bg-muted">
-                                View Projects
+                            <a href="#projects" className="inline-flex items-center justify-center rounded-full bg-gradient-to-r from-primary via-secondary to-accent px-6 py-3 text-sm font-semibold text-white shadow-[0_12px_35px_rgba(37,99,235,0.25)] transition hover:scale-[1.01]">
+                                View My Work <ArrowRight className="ml-2 h-4 w-4" />
                             </a>
                             <a href="#contact" className="inline-flex items-center justify-center rounded-full border border-border/70 bg-background/70 px-6 py-3 text-sm font-semibold text-foreground transition hover:border-accent/40 hover:bg-muted">
                                 Contact Me
@@ -323,7 +320,7 @@ export function PortfolioSections() {
 
                     <motion.div initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.7 }} className="relative">
                         <div className="absolute inset-0 rounded-[2rem] bg-gradient-to-br from-primary/15 via-accent/10 to-secondary/15 blur-3xl" />
-                        <motion.div animate={{ y: [0, -6, 0] }} transition={{ duration: 7, repeat: Infinity, ease: "easeInOut" }} className="relative">
+                        <motion.div animate={{ y: [0, -6, 0] }} transition={{ duration: 7, repeat: Infinity, ease: "easeInOut" }} style={{ rotate: -1.2 }} className="relative">
                             <div className="relative overflow-hidden rounded-[2rem] border border-border/60 bg-gradient-to-b from-card via-card to-background shadow-[0_40px_120px_rgba(15,23,42,0.20)]">
                                 <Image src="/images/hero-gabriel.jpg" alt="Portrait of Nchung Gabriel" width={800} height={1063} priority className="hero-fade-mask h-[560px] w-full object-cover object-[50%_12%]" />
                                 <div className="pointer-events-none absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 px-6 pb-6">
@@ -558,6 +555,25 @@ export function PortfolioSections() {
                             <p className="mt-2 text-sm leading-7 text-muted-foreground">{item.description}</p>
                         </motion.div>
                     ))}
+                </div>
+            </SectionShell>
+
+            <SectionShell id="education" tint="cyan" eyebrow="Education" title="Trained in Computer Engineering, specialized in Software Engineering." description="Academic foundation behind the building — programming, software development, databases, and practical approaches to designing reliable digital solutions.">
+                <div className="grid gap-6 md:grid-cols-2">
+                    <motion.div initial={{ opacity: 0, y: 18 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.2 }} transition={{ duration: 0.4 }} className="rounded-[1.8rem] border border-border/70 bg-card/70 p-7 shadow-[0_20px_60px_rgba(15,23,42,0.06)]">
+                        <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-primary to-accent text-white"><GraduationCap className="h-5 w-5" /></div>
+                        <h3 className="mt-5 text-xl font-semibold text-foreground">Higher National Diploma (HND)</h3>
+                        <p className="mt-1 text-sm font-medium text-primary">Computer Engineering · Software Engineering</p>
+                        <p className="mt-1 text-sm text-muted-foreground">Kelden University Institute · 2025–2026 · Cameroon</p>
+                        <p className="mt-3 text-sm leading-7 text-muted-foreground">Academic training in computer engineering and software engineering — programming, software development, databases, and practical approaches to designing and developing software solutions.</p>
+                    </motion.div>
+                    <motion.div initial={{ opacity: 0, y: 18 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.2 }} transition={{ duration: 0.4, delay: 0.08 }} className="rounded-[1.8rem] border border-border/70 bg-card/70 p-7 shadow-[0_20px_60px_rgba(15,23,42,0.06)]">
+                        <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-secondary to-accent text-white"><BookOpen className="h-5 w-5" /></div>
+                        <h3 className="mt-5 text-xl font-semibold text-foreground">General Certificate of Education (GCE)</h3>
+                        <p className="mt-1 text-sm font-medium text-primary">Advanced Level &amp; Ordinary Level</p>
+                        <p className="mt-1 text-sm text-muted-foreground">Cameroon</p>
+                        <p className="mt-3 text-sm leading-7 text-muted-foreground">Completed secondary education, building the academic foundation for further studies in computer engineering and software development.</p>
+                    </motion.div>
                 </div>
             </SectionShell>
 

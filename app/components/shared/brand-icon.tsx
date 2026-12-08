@@ -47,4 +47,5 @@ export const TECH_ICON_SLUGS: Record<string, string> = {
   Ollama: "ollama",
   Prisma: "prisma",
   PayPal: "paypal",
+  "Cloudflare Workers": "cloudflare",
 };
